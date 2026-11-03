@@ -1,0 +1,9 @@
+@for (peak of peaks(); track peak) {
+  <img
+    [ngSrc]="peak <= score() ? 'full-mountain.svg' : 'empty-mountain.svg'"
+    alt=""
+    width="20"
+    height="16"
+    aria-hidden="true"
+  />
+}

@@ -1,0 +1,22 @@
+<h1 tabindex="-1">
+  <app-icon name="check-circle" />
+  Réservation confirmée
+</h1>
+
+@if (trip(); as trip) {
+  @if (departure(); as departure) {
+    <dl class="confirmation-summary">
+      <dt>Séjour</dt>
+      <dd>{{ trip.nom }}</dd>
+      <dt>Date de départ</dt>
+      <dd>{{ departure.date }}</dd>
+      <dt>Grimpeurs</dt>
+      <dd>{{ climbers().length }}</dd>
+      <dt>Total</dt>
+      <dd>{{ totalPrice() }} €</dd>
+    </dl>
+    <a class="button button--primary" routerLink="/sejours">Découvrir d'autres séjours</a>
+  }
+}
+
+<p aria-live="polite" class="sr-only">{{ summary() }}</p>

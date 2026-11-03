@@ -1,0 +1,149 @@
+<h1 tabindex="-1">Réservation</h1>
+
+@if (trip(); as trip) {
+  @if (departure(); as departure) {
+    <p>
+      {{ trip.nom }} — départ du {{ departure.date }}
+      <a class="button button--secondary" routerLink="/sejours/{{ trip.id }}">Modifier</a>
+    </p>
+
+    @if (submitted() && errorCount() > 0) {
+      <div #errorSummary tabindex="-1" role="alert" class="error-summary">
+        <h2><app-icon name="warning" />{{ errorCount() }} erreur(s) à corriger</h2>
+        <ul>
+          @for (message of collectErrorMessages(); track message) {
+            <li>{{ message }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    <form (submit)="onSubmit(); $event.preventDefault()">
+      <div>
+        <label for="nombre-grimpeurs">Nombre de grimpeurs (obligatoire)</label>
+        <input
+          id="nombre-grimpeurs"
+          type="number"
+          [formField]="reservationForm.nombreGrimpeurs"
+          (change)="onNombreGrimpeursChange()"
+          [attr.aria-describedby]="reservationForm.nombreGrimpeurs().invalid() ? 'nombre-grimpeurs-erreur' : null"
+          [attr.aria-invalid]="reservationForm.nombreGrimpeurs().invalid()"
+        />
+        @if (reservationForm.nombreGrimpeurs().touched() && reservationForm.nombreGrimpeurs().invalid()) {
+          <span id="nombre-grimpeurs-erreur" class="field-error">
+            <app-icon name="warning" />Erreur : {{ reservationForm.nombreGrimpeurs().errors()[0].message }}
+          </span>
+        }
+      </div>
+
+      @for (climberField of reservationForm.climbers; track $index; let i = $index) {
+        <fieldset>
+          <legend>Grimpeur {{ i + 1 }}</legend>
+
+          <div>
+            <label for="prenom-{{ i }}">Prénom (obligatoire)</label>
+            <input
+              id="prenom-{{ i }}"
+              type="text"
+              [formField]="climberField.prenom"
+              [attr.aria-describedby]="climberField.prenom().invalid() ? 'prenom-' + i + '-erreur' : null"
+              [attr.aria-invalid]="climberField.prenom().invalid()"
+            />
+            @if (climberField.prenom().touched() && climberField.prenom().invalid()) {
+              <span id="prenom-{{ i }}-erreur" class="field-error">
+                <app-icon name="warning" />Erreur : {{ climberField.prenom().errors()[0].message }}
+              </span>
+            }
+          </div>
+
+          <fieldset>
+            <legend>Niveau d'expérience – Grimpeur {{ i + 1 }}</legend>
+            @for (niveau of niveaux; track niveau) {
+              <label>
+                <input type="radio" [value]="niveau" [formField]="climberField.niveau" />
+                {{ niveau }}
+              </label>
+            }
+            @if (climberField.niveau().touched() && climberField.niveau().invalid()) {
+              <span class="field-error"><app-icon name="warning" />Erreur : {{ climberField.niveau().errors()[0].message }}</span>
+            }
+          </fieldset>
+
+          <fieldset>
+            <legend>Location de matériel – Grimpeur {{ i + 1 }}</legend>
+            @for (equipementField of climberField.equipement; track $index; let j = $index) {
+              <label>
+                <input type="checkbox" [formField]="equipementField.selectionne" />
+                {{ trip.equipement_propose[j].nom }} ({{ trip.equipement_propose[j].prix_location_euros }} €)
+              </label>
+            }
+          </fieldset>
+        </fieldset>
+      }
+
+      <fieldset>
+        <legend>Coordonnées</legend>
+
+        <div>
+          <label for="contact-nom">Nom (obligatoire)</label>
+          <input
+            id="contact-nom"
+            type="text"
+            autocomplete="name"
+            [formField]="reservationForm.contact.nom"
+            [attr.aria-describedby]="reservationForm.contact.nom().invalid() ? 'contact-nom-erreur' : null"
+            [attr.aria-invalid]="reservationForm.contact.nom().invalid()"
+          />
+          @if (reservationForm.contact.nom().touched() && reservationForm.contact.nom().invalid()) {
+            <span id="contact-nom-erreur" class="field-error">
+              <app-icon name="warning" />Erreur : {{ reservationForm.contact.nom().errors()[0].message }}
+            </span>
+          }
+        </div>
+
+        <div>
+          <label for="contact-email">E-mail (obligatoire)</label>
+          <input
+            id="contact-email"
+            type="email"
+            autocomplete="email"
+            [formField]="reservationForm.contact.email"
+            [attr.aria-describedby]="reservationForm.contact.email().invalid() ? 'contact-email-erreur' : null"
+            [attr.aria-invalid]="reservationForm.contact.email().invalid()"
+          />
+          @if (reservationForm.contact.email().touched() && reservationForm.contact.email().invalid()) {
+            <span id="contact-email-erreur" class="field-error">
+              <app-icon name="warning" />Erreur : {{ reservationForm.contact.email().errors()[0].message }}
+            </span>
+          }
+        </div>
+
+        <div>
+          <label for="contact-telephone">Téléphone</label>
+          <input
+            id="contact-telephone"
+            type="tel"
+            autocomplete="tel"
+            [formField]="reservationForm.contact.telephone"
+          />
+        </div>
+
+        <div>
+          <label>
+            <input type="checkbox" [formField]="reservationForm.contact.consentement" />
+            J'accepte les conditions générales de vente (obligatoire)
+          </label>
+          @if (reservationForm.contact.consentement().touched() && reservationForm.contact.consentement().invalid()) {
+            <span class="field-error">
+              <app-icon name="warning" />Erreur : {{ reservationForm.contact.consentement().errors()[0].message }}
+            </span>
+          }
+        </div>
+      </fieldset>
+
+      <p class="total-price">Total : {{ totalPrice() }} €</p>
+
+      <button type="submit" class="button button--primary">Valider la réservation</button>
+    </form>
+  }
+}

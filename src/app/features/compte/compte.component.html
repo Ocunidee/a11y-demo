@@ -1,0 +1,32 @@
+<h1 tabindex="-1">Mon compte</h1>
+<p>Bonjour {{ prenom }}, heureux de te revoir sur La Cordée démo.</p>
+
+<section aria-labelledby="mes-reservations-heading" class="placeholder-section">
+  <h2 id="mes-reservations-heading">Mes réservations</h2>
+  @if (hasConfirmedBooking() && trip(); as trip) {
+    @if (departure(); as departure) {
+      <div class="reservation-card">
+        @if (mainImage(); as image) {
+          <div class="reservation-card-media">
+            <img [ngSrc]="image.fichier" [alt]="image.alt" fill [style.object-fit]="'cover'" />
+          </div>
+        }
+        <div class="reservation-card-body">
+          <dl class="reservation-summary">
+            <dt>Séjour</dt>
+            <dd>{{ trip.nom }}</dd>
+            <dt>Date de départ</dt>
+            <dd>{{ departure.date }}</dd>
+            <dt>Grimpeurs</dt>
+            <dd>{{ climbers().length }}</dd>
+            <dt>Total</dt>
+            <dd>{{ totalPrice() }} €</dd>
+          </dl>
+          <a class="button button--primary" [routerLink]="['/sejours', trip.id]">Voir le séjour</a>
+        </div>
+      </div>
+    }
+  } @else {
+    <p>Tu n'as pas encore de réservation confirmée. Explore les séjours pour commencer.</p>
+  }
+</section>

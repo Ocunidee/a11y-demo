@@ -36,6 +36,15 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deploying to GitHub Pages
+
+The app is published at <https://Ocunidee.github.io/a11y-demo/> (cheat sheet: `/antiseche`) by the [deploy workflow](.github/workflows/deploy.yml):
+
+- every push to `main` and every pull request runs `npm run build:pages`; the build is the only check;
+- only pushes to `main` then deploy the result. Tags and other branches are never deployed, so the `broken` / `step-N-fixed` states stay local.
+
+`npm run build:pages` runs a production build with `--base-href /a11y-demo/` and copies `index.html` to `404.html`, so deep links such as `/a11y-demo/antiseche` fall back to the Angular router.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
@@ -43,16 +52,6 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ```bash
 ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
 ## Additional Resources
 

@@ -1,0 +1,9 @@
+<!-- TODO (live) fix 2 : aucun moyen de contourner l'en-tête/méga-menu
+  ci-dessous (bien plus de 25 tabulations sur chaque page) — WCAG 2.4.1,
+  RGAA 12.7. Le CSS .skip-link et #mainRef sont déjà en place. -->
+<app-site-header />
+<main id="main" #mainRef tabindex="-1" class="page">
+  <router-outlet />
+</main>
+<app-site-footer />
+<app-presenter-panel />

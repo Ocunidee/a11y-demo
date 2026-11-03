@@ -1,0 +1,122 @@
+.trip-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.trip-photo-grid {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, 10rem);
+  gap: var(--space-2);
+}
+
+.trip-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.trip-photo-main {
+  grid-row: 1 / span 2;
+}
+
+/* "row" photo layout variant (configurable per trip via `photo_layout`):
+   a single row, 3 columns, main photo 3x wider than the two secondary
+   photos. Same total height as the default grid layout so switching
+   variants does not shift the page. */
+.trip-photo-grid.layout-row {
+  grid-template-columns: 3fr 1fr 1fr;
+  grid-template-rows: calc(20rem + var(--space-2));
+}
+
+.trip-photo-grid.layout-row .trip-photo-main {
+  grid-row: auto;
+}
+
+.trip-summary {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.trip-niveau {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* Hand-rolled overlay dialog (fix 3's broken starting point). Visually
+   polished and mouse-friendly on purpose, per the prompt. */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(11 37 69 / 65%);
+}
+
+.dialog-panel {
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--space-5);
+  background: var(--color-snow-white);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgb(11 37 69 / 35%);
+}
+
+.dialog-panel fieldset {
+  margin: var(--space-3) 0;
+}
+
+.depart-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0;
+  font-weight: 400;
+}
+
+.depart-option.is-disabled {
+  color: var(--color-text-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/*
+ * Native <dialog> styling for live fix 3, pre-written ahead of time and
+ * inert until a <dialog> element exists in the template (the
+ * .dialog-backdrop/.dialog-panel rules above are left in place as unused
+ * dead CSS once fix 3 lands, rather than being rewritten/removed).
+ */
+dialog {
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--space-5);
+  background: var(--color-snow-white);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgb(11 37 69 / 35%);
+}
+
+dialog::backdrop {
+  background: rgb(11 37 69 / 65%);
+}
+
+dialog fieldset {
+  margin: var(--space-3) 0;
+}

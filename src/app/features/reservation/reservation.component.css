@@ -1,0 +1,60 @@
+.error-summary {
+  border: 2px solid #b3261e;
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  margin-block: var(--space-4);
+  background: #fdecea;
+}
+
+.error-summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0;
+  color: #b3261e;
+}
+
+.error-summary ul {
+  margin: 0;
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #b3261e;
+  font-weight: 600;
+  margin-top: var(--space-1);
+}
+
+.field-error .icon {
+  flex-shrink: 0;
+}
+
+fieldset {
+  margin-block: var(--space-4);
+}
+
+fieldset fieldset {
+  margin-block: var(--space-3);
+  background: var(--color-surface);
+}
+
+form > div {
+  margin-bottom: var(--space-3);
+}
+
+form label:has(input[type='radio']),
+form label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 400;
+  margin-bottom: var(--space-1);
+}
+
+.total-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-deep-blue);
+}

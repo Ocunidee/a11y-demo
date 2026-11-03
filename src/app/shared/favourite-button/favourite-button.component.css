@@ -1,0 +1,27 @@
+:host {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-snow-white);
+  color: var(--color-deep-blue);
+  box-shadow: 0 1px 4px rgb(11 37 69 / 25%);
+}
+
+app-icon {
+  font-size: 1.2rem;
+}
+
+:host(:hover) {
+  background: var(--color-surface);
+}
+
+:host(.is-active) {
+  color: var(--color-orange-accent);
+}

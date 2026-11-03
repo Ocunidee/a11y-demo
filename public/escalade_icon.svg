@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="-35 0 160 160"
+     role="img"
+     aria-labelledby="title">
+  <title id="title">Escalade — quickdraw</title>
+
+  <!-- Upper carabiner -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 23
+             C38 16 47 9 53 9
+             C59 9 60 14 60 21
+             L60 41
+             C60 48 57 52 52 53
+             L45 53
+             C40 51 37 48 36 44"
+          stroke-width="4.5"/>
+    <path d="M34 23 36 44" stroke-width="3.5"/>
+  </g>
+
+  <!-- Solid sling -->
+  <path d="M44 50 H53 V108 H44 Z" fill="#000"/>
+
+  <!-- Lower carabiner -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 106
+             C39 108 35 112 35 117
+             M34 135
+             C31 140 35 144 40 148
+             C46 153 53 155 57 152
+             C60 150 60 146 60 141
+             L59 120
+             C59 112 56 108 52 106"
+          stroke-width="4.5"/>
+    <path d="M35 117 Q38 126 34 135" stroke-width="3.5"/>
+  </g>
+</svg>
