@@ -1,0 +1,551 @@
+{
+  "_readme": "Contenu de démo pré-rempli pour La Cordée. Relisez et ajustez librement (noms, prix, dates, textes, alt) avant génération, ou demandez à l'agent de les modifier. Chaque photo de séjour a son texte alternatif directement dans son tableau 'images' (champs 'fichier'/'alt'); seules les images hors séjours (ex. hero.jpg, logo) restent décrites dans public/alt-text.json. Les 18 fichiers photo référencés ici doivent être ajoutés dans public/ avec les noms exacts indiqués dans 'fichier'. Terminologie unifiée : 'baudrier' (et non 'harnais') pour le harnais d'escalade/alpinisme, partout dans l'app. Chaque équipement proposé a un champ 'prix_location_euros' volontairement laissé à null : à remplir avant génération (tarif de location en euros, ou 0 si inclus gratuitement).",
+  "trips": [
+    {
+      "id": "mont-blanc-weekend",
+      "nom": "Week-end alpinisme au Mont Blanc",
+      "activite": "Alpinisme",
+      "region": "Massif du Mont Blanc",
+      "format": "Stage (2-3 jours)",
+      "niveau": "Confirmé",
+      "duree_jours": 2,
+      "prix_euros": 390,
+      "nouveaute": false,
+      "description": "Un week-end intense pour grimper vers l'un des sommets mythiques des Alpes, encadré par un guide de haute montagne. Nuit en refuge, ascension matinale et vue imprenable au sommet.",
+      "itineraire": [
+        "Jour 1 : montée au refuge, briefing technique et révision des manœuvres de cordée",
+        "Jour 2 : départ nocturne, ascension et retour en vallée dans l'après-midi"
+      ],
+      "equipement_propose": [
+        {
+          "nom": "Crampons",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Baudrier",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Casque",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Piolet",
+          "prix_location_euros": null
+        }
+      ],
+      "images": [
+        {
+          "fichier": "trip-mont-blanc-1.jpg",
+          "alt": "Cordée progressant sur l'arête neigeuse du Mont Blanc au lever du soleil"
+        },
+        {
+          "fichier": "trip-mont-blanc-2.jpg",
+          "alt": "Grimpeurs encordés faisant une pause devant un refuge de haute montagne"
+        },
+        {
+          "fichier": "trip-mont-blanc-3.jpg",
+          "alt": "Vue depuis le sommet du Mont Blanc sur une mer de nuages"
+        }
+      ],
+      "avis": [
+        {
+          "auteur": "Claire",
+          "note": 5,
+          "commentaire": "Encadrement parfait, j'ai pu dépasser mes limites en toute sécurité."
+        },
+        {
+          "auteur": "Thomas",
+          "note": 4,
+          "commentaire": "Expérience inoubliable, le dénivelé du jour 2 est costaud."
+        }
+      ],
+      "departs": [
+        {
+          "date": "2027-06-12",
+          "places_restantes": 4,
+          "prix": 390,
+          "complet": false
+        },
+        {
+          "date": "2027-06-19",
+          "places_restantes": 2,
+          "prix": 390,
+          "complet": false
+        },
+        {
+          "date": "2027-06-26",
+          "places_restantes": 0,
+          "prix": 390,
+          "complet": true
+        },
+        {
+          "date": "2027-07-03",
+          "places_restantes": 5,
+          "prix": 410,
+          "complet": false
+        },
+        {
+          "date": "2027-07-10",
+          "places_restantes": 3,
+          "prix": 410,
+          "complet": false
+        }
+      ]
+    },
+    {
+      "id": "via-ferrata",
+      "nom": "Via ferrata des Bornes-Aravis",
+      "activite": "Via Ferrata",
+      "region": "Bornes-Aravis",
+      "format": "Aventure",
+      "niveau": "Débutant",
+      "duree_jours": 1,
+      "prix_euros": 95,
+      "nouveaute": true,
+      "description": "Une journée en falaise équipée pour découvrir la via ferrata en famille ou entre amis, avec vue sur la chaîne des Aravis. Accessible sans expérience préalable.",
+      "itineraire": [
+        "Matin : briefing sécurité et prise en main du matériel",
+        "Après-midi : parcours équipé de 3h avec passages ludiques et une passerelle suspendue"
+      ],
+      "equipement_propose": [
+        {
+          "nom": "Baudrier",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Casque",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Longe de via ferrata",
+          "prix_location_euros": null
+        }
+      ],
+      "images": [
+        {
+          "fichier": "trip-via-ferrata-1.jpg",
+          "alt": "Randonneur équipé d'un baudrier traversant une passerelle suspendue en via ferrata"
+        },
+        {
+          "fichier": "trip-via-ferrata-2.jpg",
+          "alt": "Via ferrata longeant une paroi rocheuse avec vue sur la chaîne des Aravis"
+        },
+        {
+          "fichier": "trip-via-ferrata-3.jpg",
+          "alt": "Groupe encordé progressant sur des barreaux métalliques en falaise"
+        }
+      ],
+      "avis": [
+        {
+          "auteur": "Nadia",
+          "note": 5,
+          "commentaire": "Parfait pour une première via ferrata, moniteur très rassurant."
+        },
+        {
+          "auteur": "Julien",
+          "note": 4,
+          "commentaire": "Beau parcours, un peu court à mon goût."
+        }
+      ],
+      "departs": [
+        {
+          "date": "2027-05-15",
+          "places_restantes": 6,
+          "prix": 95,
+          "complet": false
+        },
+        {
+          "date": "2027-05-22",
+          "places_restantes": 1,
+          "prix": 95,
+          "complet": false
+        },
+        {
+          "date": "2027-05-29",
+          "places_restantes": 0,
+          "prix": 95,
+          "complet": true
+        },
+        {
+          "date": "2027-06-05",
+          "places_restantes": 4,
+          "prix": 95,
+          "complet": false
+        },
+        {
+          "date": "2027-06-12",
+          "places_restantes": 6,
+          "prix": 95,
+          "complet": false
+        }
+      ]
+    },
+    {
+      "id": "cascade-de-glace",
+      "nom": "Initiation cascade de glace en Écrins",
+      "activite": "Cascade de glace",
+      "region": "Écrins",
+      "format": "Stage (2-3 jours)",
+      "niveau": "Intermédiaire",
+      "duree_jours": 2,
+      "prix_euros": 320,
+      "nouveaute": false,
+      "description": "Deux jours pour apprendre les techniques de progression sur cascade de glace dans le massif des Écrins, réputé pour ses goulottes et cascades de qualité en hiver.",
+      "itineraire": [
+        "Jour 1 : prise en main des outils et crampons sur cascade école",
+        "Jour 2 : enchaînement sur une cascade plus engagée, encadré par un guide"
+      ],
+      "equipement_propose": [
+        {
+          "nom": "Crampons",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Piolets techniques",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Casque",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Baudrier",
+          "prix_location_euros": null
+        }
+      ],
+      "images": [
+        {
+          "fichier": "trip-cascade-de-glace-1.jpg",
+          "alt": "Grimpeur équipé de crampons et piolets techniques sur une cascade de glace"
+        },
+        {
+          "fichier": "trip-cascade-de-glace-2.jpg",
+          "alt": "Gros plan sur des pointes de crampons mordant la glace bleutée"
+        },
+        {
+          "fichier": "trip-cascade-de-glace-3.jpg",
+          "alt": "Cascade de glace encaissée dans le massif des Écrins en hiver"
+        }
+      ],
+      "avis": [
+        {
+          "auteur": "Marc",
+          "note": 5,
+          "commentaire": "Super stage, progression rapide grâce à un encadrement individualisé."
+        },
+        {
+          "auteur": "Léa",
+          "note": 5,
+          "commentaire": "Cadre magnifique et pédagogie au top."
+        }
+      ],
+      "departs": [
+        {
+          "date": "2027-01-16",
+          "places_restantes": 3,
+          "prix": 320,
+          "complet": false
+        },
+        {
+          "date": "2027-01-23",
+          "places_restantes": 0,
+          "prix": 320,
+          "complet": true
+        },
+        {
+          "date": "2027-01-30",
+          "places_restantes": 2,
+          "prix": 320,
+          "complet": false
+        },
+        {
+          "date": "2027-02-06",
+          "places_restantes": 4,
+          "prix": 340,
+          "complet": false
+        },
+        {
+          "date": "2027-02-13",
+          "places_restantes": 1,
+          "prix": 340,
+          "complet": false
+        }
+      ]
+    },
+    {
+      "id": "ski-de-randonnee",
+      "nom": "Séjour ski de randonnée en Vanoise",
+      "activite": "Ski de randonnée",
+      "region": "Vanoise",
+      "format": "Séjour (1 à 2 semaines)",
+      "niveau": "Intermédiaire",
+      "duree_jours": 7,
+      "prix_euros": 890,
+      "nouveaute": false,
+      "description": "Une semaine itinérante à travers les sommets du Parc national de la Vanoise, entre cabanes et nuits en refuge, pour les amateurs de grands espaces et de poudreuse.",
+      "itineraire": [
+        "Jours 1-2 : acclimatation et révision des techniques de sécurité avalanche",
+        "Jours 3-6 : itinérance de refuge en refuge",
+        "Jour 7 : dernière montée et retour en vallée"
+      ],
+      "equipement_propose": [
+        {
+          "nom": "Skis de randonnée",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Peaux de phoque",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "DVA/pelle/sonde",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Casque",
+          "prix_location_euros": null
+        }
+      ],
+      "images": [
+        {
+          "fichier": "trip-ski-de-randonnee-1.jpg",
+          "alt": "Skieurs de randonnée en montée avec peaux de phoque sur un sommet enneigé de la Vanoise"
+        },
+        {
+          "fichier": "trip-ski-de-randonnee-2.jpg",
+          "alt": "Traces de ski de randonnée serpentant dans une pente immaculée"
+        },
+        {
+          "fichier": "trip-ski-de-randonnee-3.jpg",
+          "alt": "Groupe de randonneurs à ski faisant une pause devant un refuge d'altitude"
+        }
+      ],
+      "avis": [
+        {
+          "auteur": "Sophie",
+          "note": 5,
+          "commentaire": "Itinéraire magnifique, groupe de niveau homogène, super semaine."
+        },
+        {
+          "auteur": "Antoine",
+          "note": 4,
+          "commentaire": "Exigeant physiquement mais les paysages valent l'effort."
+        }
+      ],
+      "departs": [
+        {
+          "date": "2027-03-06",
+          "places_restantes": 2,
+          "prix": 890,
+          "complet": false
+        },
+        {
+          "date": "2027-03-13",
+          "places_restantes": 0,
+          "prix": 890,
+          "complet": true
+        },
+        {
+          "date": "2027-03-20",
+          "places_restantes": 3,
+          "prix": 890,
+          "complet": false
+        },
+        {
+          "date": "2027-03-27",
+          "places_restantes": 5,
+          "prix": 920,
+          "complet": false
+        },
+        {
+          "date": "2027-04-03",
+          "places_restantes": 4,
+          "prix": 920,
+          "complet": false
+        }
+      ]
+    },
+    {
+      "id": "escalade-belledonne",
+      "nom": "Grandes voies dans le massif de Belledonne",
+      "activite": "Escalade",
+      "region": "Belledonne",
+      "format": "Aventure",
+      "niveau": "Confirmé",
+      "duree_jours": 2,
+      "prix_euros": 340,
+      "nouveaute": true,
+      "description": "Deux jours de grandes voies sur le granit du massif de Belledonne, entre engagement modéré et vues plongeantes sur la vallée du Grésivaudan.",
+      "itineraire": [
+        "Jour 1 : voie d'échauffement et révision des manœuvres de cordée en grande voie",
+        "Jour 2 : ascension d'une grande voie de plusieurs longueurs"
+      ],
+      "equipement_propose": [
+        {
+          "nom": "Baudrier",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Casque",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Chaussons d'escalade (location possible)",
+          "prix_location_euros": null
+        }
+      ],
+      "images": [
+        {
+          "fichier": "trip-escalade-belledonne-1.jpg",
+          "alt": "Grimpeur en grande voie sur le granit du massif de Belledonne"
+        },
+        {
+          "fichier": "trip-escalade-belledonne-2.jpg",
+          "alt": "Vue plongeante sur la vallée du Grésivaudan depuis une paroi d'escalade"
+        },
+        {
+          "fichier": "trip-escalade-belledonne-3.jpg",
+          "alt": "Cordée en pleine ascension d'une voie de plusieurs longueurs"
+        }
+      ],
+      "avis": [
+        {
+          "auteur": "Hugo",
+          "note": 5,
+          "commentaire": "Voies superbes, bien équipées, guide très pédagogue sur les manœuvres de corde."
+        },
+        {
+          "auteur": "Inès",
+          "note": 4,
+          "commentaire": "Beau programme, prévoir une bonne condition physique."
+        }
+      ],
+      "departs": [
+        {
+          "date": "2027-06-05",
+          "places_restantes": 2,
+          "prix": 340,
+          "complet": false
+        },
+        {
+          "date": "2027-06-12",
+          "places_restantes": 4,
+          "prix": 340,
+          "complet": false
+        },
+        {
+          "date": "2027-06-19",
+          "places_restantes": 0,
+          "prix": 340,
+          "complet": true
+        },
+        {
+          "date": "2027-06-26",
+          "places_restantes": 3,
+          "prix": 360,
+          "complet": false
+        },
+        {
+          "date": "2027-07-03",
+          "places_restantes": 5,
+          "prix": 360,
+          "complet": false
+        }
+      ]
+    },
+    {
+      "id": "securite-autonomie",
+      "nom": "Stage autonomie en Haute-Maurienne",
+      "activite": "Sécurité/Autonomie",
+      "region": "Haute-Maurienne",
+      "format": "Stage (2-3 jours)",
+      "niveau": "Intermédiaire",
+      "duree_jours": 3,
+      "prix_euros": 290,
+      "nouveaute": true,
+      "description": "Un stage de 3 jours pour apprendre à évoluer en autonomie en haute montagne : lecture du terrain, gestion des risques, orientation et premiers secours.",
+      "itineraire": [
+        "Jour 1 : orientation, cartographie et météo montagne",
+        "Jour 2 : gestion du risque avalanche et terrain d'entraînement",
+        "Jour 3 : mise en situation en autonomie encadrée"
+      ],
+      "equipement_propose": [
+        {
+          "nom": "DVA/pelle/sonde",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Crampons",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Piolet",
+          "prix_location_euros": null
+        },
+        {
+          "nom": "Trousse de premiers secours",
+          "prix_location_euros": null
+        }
+      ],
+      "images": [
+        {
+          "fichier": "trip-securite-autonomie-1.jpg",
+          "alt": "Groupe de randonneurs étudiant une carte topographique en montagne"
+        },
+        {
+          "fichier": "trip-securite-autonomie-2.jpg",
+          "alt": "Formateur montrant l'utilisation d'un appareil de recherche de victimes d'avalanche (DVA)"
+        },
+        {
+          "fichier": "trip-securite-autonomie-3.jpg",
+          "alt": "Stagiaires en exercice de recherche DVA sur un champ de neige en Haute-Maurienne"
+        }
+      ],
+      "avis": [
+        {
+          "auteur": "Camille",
+          "note": 5,
+          "commentaire": "Stage très complet, je me sens bien plus confiante pour sortir en autonomie."
+        },
+        {
+          "auteur": "David",
+          "note": 5,
+          "commentaire": "Contenu dense mais très bien structuré, formateur passionné."
+        }
+      ],
+      "departs": [
+        {
+          "date": "2027-02-20",
+          "places_restantes": 3,
+          "prix": 290,
+          "complet": false
+        },
+        {
+          "date": "2027-02-27",
+          "places_restantes": 1,
+          "prix": 290,
+          "complet": false
+        },
+        {
+          "date": "2027-03-06",
+          "places_restantes": 0,
+          "prix": 290,
+          "complet": true
+        },
+        {
+          "date": "2027-03-13",
+          "places_restantes": 4,
+          "prix": 310,
+          "complet": false
+        },
+        {
+          "date": "2027-03-20",
+          "places_restantes": 5,
+          "prix": 310,
+          "complet": false
+        }
+      ]
+    }
+  ]
+}
