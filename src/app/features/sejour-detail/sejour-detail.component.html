@@ -1,2 +1,11 @@
 <h1 tabindex="-1">{{ trip?.nom ?? 'Séjour introuvable' }}</h1>
-<!-- TODO (phase 3/fix 3): image grid, tabs, FAQ, departure dialog -->
+
+@if (trip) {
+  <!-- TODO (phase 3): 3-photo static image grid -->
+
+  <app-trip-tabs [trip]="trip" />
+
+  <app-trip-faq />
+
+  <!-- TODO (phase 3/fix 3): "Réserver" button opening the departure dialog -->
+}

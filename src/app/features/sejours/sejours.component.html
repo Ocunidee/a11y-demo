@@ -1,7 +1,7 @@
 <h1 tabindex="-1">Tous les séjours</h1>
-<ul>
+<ul class="trip-list">
   @for (trip of trips; track trip.id) {
-    <li>{{ trip.nom }}</li>
+    <li class="trip-list-item">{{ trip.nom }}</li>
   }
 </ul>
-<!-- TODO (phase 3/fix 1): trip cards, clickable-heading demo surface -->
+<!-- TODO (phase 3/fix 1): trip cards with photos, stretched link, favourite button (clickable-heading demo surface) -->

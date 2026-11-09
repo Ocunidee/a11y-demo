@@ -1,0 +1,68 @@
+<div class="trip-tabs">
+  <div role="tablist" aria-label="Informations sur le séjour" class="tab-list">
+    @for (tab of tabs; track tab.id; let i = $index) {
+      <button
+        #tabButton
+        type="button"
+        role="tab"
+        id="tab-{{ tab.id }}"
+        [attr.aria-selected]="selectedTabId() === tab.id"
+        [attr.aria-controls]="'panel-' + tab.id"
+        [attr.tabindex]="selectedTabId() === tab.id ? 0 : -1"
+        class="tab-btn"
+        (click)="selectTab(tab.id)"
+        (keydown)="onTabKeydown($event, i)"
+      >
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <div
+    id="panel-itineraire"
+    role="tabpanel"
+    aria-labelledby="tab-itineraire"
+    tabindex="0"
+    class="tab-panel"
+    [hidden]="selectedTabId() !== 'itineraire'"
+  >
+    <ol>
+      @for (etape of trip().itineraire; track etape) {
+        <li>{{ etape }}</li>
+      }
+    </ol>
+  </div>
+
+  <div
+    id="panel-equipement"
+    role="tabpanel"
+    aria-labelledby="tab-equipement"
+    tabindex="0"
+    class="tab-panel"
+    [hidden]="selectedTabId() !== 'equipement'"
+  >
+    <ul>
+      @for (item of trip().equipement_propose; track item.nom) {
+        <li>{{ item.nom }} — {{ item.prix_location_euros }} €</li>
+      }
+    </ul>
+  </div>
+
+  <div
+    id="panel-avis"
+    role="tabpanel"
+    aria-labelledby="tab-avis"
+    tabindex="0"
+    class="tab-panel"
+    [hidden]="selectedTabId() !== 'avis'"
+  >
+    <ul>
+      @for (avis of trip().avis; track avis.auteur) {
+        <li>
+          <strong>{{ avis.auteur }}</strong> — Note : {{ avis.note }}/5
+          <p>{{ avis.commentaire }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

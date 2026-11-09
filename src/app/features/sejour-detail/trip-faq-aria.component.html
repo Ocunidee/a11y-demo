@@ -1,0 +1,15 @@
+<div ngAccordionGroup [multiExpandable]="true" class="trip-faq">
+  <h2>Questions fréquentes</h2>
+  @for (item of items; track item.question) {
+    <div class="faq-item">
+      <button ngAccordionTrigger [panel]="panel" class="faq-item-trigger">
+        {{ item.question }}
+      </button>
+      <div ngAccordionPanel #panel="ngAccordionPanel">
+        <ng-template ngAccordionContent>
+          <p>{{ item.reponse }}</p>
+        </ng-template>
+      </div>
+    </div>
+  }
+</div>

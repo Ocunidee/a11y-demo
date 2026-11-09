@@ -2,8 +2,27 @@
 
 :root {
   --color-deep-blue: #0b2545;
+  --color-deep-blue-light: #13385e;
   --color-snow-white: #ffffff;
   --color-orange-accent: #ff6f1f;
+  --color-orange-accent-dark: #d9560f;
+  --color-text: #1a2733;
+  --color-text-muted: #51606d;
+  --color-border: #d8dee3;
+  --color-surface: #f6f8fa;
+
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+
+  --radius: 0.5rem;
+  --max-width: 72rem;
+
+  --font-heading: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html {
@@ -12,8 +31,139 @@ html {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  line-height: 1.5;
+  background: var(--color-snow-white);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
   color: var(--color-deep-blue);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.25rem;
+  margin: 0 0 var(--space-4);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: var(--space-5) 0 var(--space-3);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-deep-blue);
+}
+
+a:not([class]) {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+/* Visible, high-contrast focus ring everywhere, per the prompt's "visible focus" requirement. */
+:focus-visible {
+  outline: 3px solid var(--color-orange-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.page {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--color-orange-accent);
+  color: var(--color-snow-white);
+}
+
+.button--primary:hover {
+  background: var(--color-orange-accent-dark);
+}
+
+.button--secondary {
+  background: transparent;
+  border-color: var(--color-deep-blue);
+  color: var(--color-deep-blue);
+}
+
+.button--secondary:hover {
+  background: var(--color-surface);
+}
+
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+}
+
+legend {
+  font-weight: 700;
+  color: var(--color-deep-blue);
+  padding-inline: var(--space-1);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+input[type='number'],
+input[type='search'] {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--color-text);
+}
+
+/* Visually hidden but still announced by screen readers (e.g. polite live regions). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

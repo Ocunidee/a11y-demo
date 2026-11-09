@@ -1,0 +1,40 @@
+<div ngTabs>
+  <ul ngTabList [(selectedTab)]="selectedTab" aria-label="Informations sur le séjour" class="tab-list">
+    <li ngTab value="itineraire" class="tab-btn">Itinéraire</li>
+    <li ngTab value="equipement" class="tab-btn">Équipement</li>
+    <li ngTab value="avis" class="tab-btn">Avis</li>
+  </ul>
+
+  <div ngTabPanel value="itineraire" class="tab-panel">
+    <ng-template ngTabContent>
+      <ol>
+        @for (etape of trip().itineraire; track etape) {
+          <li>{{ etape }}</li>
+        }
+      </ol>
+    </ng-template>
+  </div>
+
+  <div ngTabPanel value="equipement" class="tab-panel">
+    <ng-template ngTabContent>
+      <ul>
+        @for (item of trip().equipement_propose; track item.nom) {
+          <li>{{ item.nom }} — {{ item.prix_location_euros }} €</li>
+        }
+      </ul>
+    </ng-template>
+  </div>
+
+  <div ngTabPanel value="avis" class="tab-panel">
+    <ng-template ngTabContent>
+      <ul>
+        @for (avis of trip().avis; track avis.auteur) {
+          <li>
+            <strong>{{ avis.auteur }}</strong> — Note : {{ avis.note }}/5
+            <p>{{ avis.commentaire }}</p>
+          </li>
+        }
+      </ul>
+    </ng-template>
+  </div>
+</div>

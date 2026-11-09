@@ -1,0 +1,9 @@
+<div class="trip-faq">
+  <h2>Questions fréquentes</h2>
+  @for (item of items; track item.question) {
+    <details name="trip-faq" class="faq-item">
+      <summary>{{ item.question }}</summary>
+      <p>{{ item.reponse }}</p>
+    </details>
+  }
+</div>
