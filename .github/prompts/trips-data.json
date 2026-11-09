@@ -1,51 +1,51 @@
 {
-  "_readme": "Contenu de démo pré-rempli pour La Cordée. Relisez et ajustez librement (noms, prix, dates, textes, alt) avant génération, ou demandez à l'agent de les modifier. Chaque photo de séjour a son texte alternatif directement dans son tableau 'images' (champs 'fichier'/'alt'); seules les images hors séjours (ex. hero.jpg, logo) restent décrites dans public/alt-text.json. Les 18 fichiers photo référencés ici doivent être ajoutés dans public/ avec les noms exacts indiqués dans 'fichier'. Terminologie unifiée : 'baudrier' (et non 'harnais') pour le harnais d'escalade/alpinisme, partout dans l'app. Chaque équipement proposé a un champ 'prix_location_euros' volontairement laissé à null : à remplir avant génération (tarif de location en euros, ou 0 si inclus gratuitement).",
+  "_readme": "Contenu de démo pré-rempli pour La Cordée démo. Relisez et ajustez librement (noms, prix, dates, textes, alt) avant génération, ou demandez à l'agent de les modifier. Chaque photo de séjour a son texte alternatif directement dans son tableau 'images' (champs 'fichier'/'alt'); seules les images hors séjours (ex. hero.jpg, logo) restent décrites dans public/alt-text.json. Les 18 fichiers photo référencés ici doivent être ajoutés dans public/ avec les noms exacts indiqués dans 'fichier'. Terminologie unifiée : 'baudrier' (et non 'harnais') pour le harnais d'escalade/alpinisme, partout dans l'app. Chaque équipement proposé a un champ 'prix_location_euros' volontairement laissé à null : à remplir avant génération (tarif de location en euros, ou 0 si inclus gratuitement).",
   "trips": [
     {
       "id": "mont-blanc-weekend",
-      "nom": "Week-end alpinisme au Mont Blanc",
+      "nom": "Week-end alpinisme Massif du Mont Blanc",
       "activite": "Alpinisme",
       "region": "Massif du Mont Blanc",
-      "format": "Stage (2-3 jours)",
-      "niveau": "Confirmé",
+      "format": "Stage",
+      "niveau": "Intermédiaire",
       "duree_jours": 2,
       "prix_euros": 390,
       "nouveaute": false,
-      "description": "Un week-end intense pour grimper vers l'un des sommets mythiques des Alpes, encadré par un guide de haute montagne. Nuit en refuge, ascension matinale et vue imprenable au sommet.",
+      "description": "Un week-end intense pour grimper dans l'un des massifs mythiques des Alpes, encadré par un guide de haute montagne. Nuit en refuge, ascension matinale et vue imprenable au sommet. Sommet visé en fonction des conditions en montagne le jour J et des envies du groupe.",
       "itineraire": [
-        "Jour 1 : montée au refuge, briefing technique et révision des manœuvres de cordée",
+        "Jour 1 : montée au refuge, briefing technique et révision des manœuvres de corde, potentielle petite ascension",
         "Jour 2 : départ nocturne, ascension et retour en vallée dans l'après-midi"
       ],
       "equipement_propose": [
         {
           "nom": "Crampons",
-          "prix_location_euros": null
+          "prix_location_euros": 15
         },
         {
           "nom": "Baudrier",
-          "prix_location_euros": null
+          "prix_location_euros": 10
         },
         {
           "nom": "Casque",
-          "prix_location_euros": null
+          "prix_location_euros": 5
         },
         {
           "nom": "Piolet",
-          "prix_location_euros": null
+          "prix_location_euros": 15
         }
       ],
       "images": [
         {
           "fichier": "trip-mont-blanc-1.jpg",
-          "alt": "Cordée progressant sur l'arête neigeuse du Mont Blanc au lever du soleil"
+          "alt": "Alpiniste évoluant sur l'arête neigeuse des Dômes de Miage"
         },
         {
           "fichier": "trip-mont-blanc-2.jpg",
-          "alt": "Grimpeurs encordés faisant une pause devant un refuge de haute montagne"
+          "alt": "Alpiniste évoluant sur l'Aiguille d'Entrêves"
         },
         {
           "fichier": "trip-mont-blanc-3.jpg",
-          "alt": "Vue depuis le sommet du Mont Blanc sur une mer de nuages"
+          "alt": "Alpiniste dans le brouillard évoluant sur l'arête finale des Cosmiques"
         }
       ],
       "avis": [
@@ -95,15 +95,15 @@
     },
     {
       "id": "via-ferrata",
-      "nom": "Via ferrata des Bornes-Aravis",
+      "nom": "Via ferrata de Ceillac",
       "activite": "Via Ferrata",
-      "region": "Bornes-Aravis",
+      "region": "Queyras-Ubaye",
       "format": "Aventure",
       "niveau": "Débutant",
       "duree_jours": 1,
       "prix_euros": 95,
       "nouveaute": true,
-      "description": "Une journée en falaise équipée pour découvrir la via ferrata en famille ou entre amis, avec vue sur la chaîne des Aravis. Accessible sans expérience préalable.",
+      "description": "Une journée en falaise équipée pour découvrir la via ferrata en famille ou entre amis, avec vue sur les montagnes entourant Ceillac. Accessible sans expérience préalable.",
       "itineraire": [
         "Matin : briefing sécurité et prise en main du matériel",
         "Après-midi : parcours équipé de 3h avec passages ludiques et une passerelle suspendue"
@@ -111,36 +111,36 @@
       "equipement_propose": [
         {
           "nom": "Baudrier",
-          "prix_location_euros": null
+          "prix_location_euros": 5
         },
         {
           "nom": "Casque",
-          "prix_location_euros": null
+          "prix_location_euros": 5
         },
         {
           "nom": "Longe de via ferrata",
-          "prix_location_euros": null
+          "prix_location_euros": 10
         }
       ],
       "images": [
         {
           "fichier": "trip-via-ferrata-1.jpg",
-          "alt": "Randonneur équipé d'un baudrier traversant une passerelle suspendue en via ferrata"
+          "alt": "Groupe de randonneurs équipés d'un baudrier traversant une passerelle suspendue en via ferrata"
         },
         {
           "fichier": "trip-via-ferrata-2.jpg",
-          "alt": "Via ferrata longeant une paroi rocheuse avec vue sur la chaîne des Aravis"
+          "alt": "Groupe de randonneurs longeant une paroi rocheuse avec la passerelle suspendue en contrebas"
         },
         {
           "fichier": "trip-via-ferrata-3.jpg",
-          "alt": "Groupe encordé progressant sur des barreaux métalliques en falaise"
+          "alt": "Exemple de câblages de la via ferrata"
         }
       ],
       "avis": [
         {
           "auteur": "Nadia",
           "note": 5,
-          "commentaire": "Parfait pour une première via ferrata, moniteur très rassurant."
+          "commentaire": "Parfait pour une première via ferrata, guide très rassurant."
         },
         {
           "auteur": "Julien",
@@ -151,7 +151,7 @@
       "departs": [
         {
           "date": "2027-05-15",
-          "places_restantes": 6,
+          "places_restantes": 4,
           "prix": 95,
           "complet": false
         },
@@ -169,13 +169,13 @@
         },
         {
           "date": "2027-06-05",
-          "places_restantes": 4,
+          "places_restantes": 3,
           "prix": 95,
           "complet": false
         },
         {
           "date": "2027-06-12",
-          "places_restantes": 6,
+          "places_restantes": 4,
           "prix": 95,
           "complet": false
         }
@@ -186,32 +186,32 @@
       "nom": "Initiation cascade de glace en Écrins",
       "activite": "Cascade de glace",
       "region": "Écrins",
-      "format": "Stage (2-3 jours)",
+      "format": "Stage",
       "niveau": "Intermédiaire",
       "duree_jours": 2,
       "prix_euros": 320,
       "nouveaute": false,
-      "description": "Deux jours pour apprendre les techniques de progression sur cascade de glace dans le massif des Écrins, réputé pour ses goulottes et cascades de qualité en hiver.",
+      "description": "Deux jours pour apprendre les techniques de progression sur cascade de glace dans le massif des Écrins, réputé pour ses goulottes et cascades de qualité en hiver. Logement dans un gîte de la vallée.",
       "itineraire": [
-        "Jour 1 : prise en main des outils et crampons sur cascade école",
+        "Jour 1 : prise en main des outils et crampons sur cascade école avec un guide",
         "Jour 2 : enchaînement sur une cascade plus engagée, encadré par un guide"
       ],
       "equipement_propose": [
         {
           "nom": "Crampons",
-          "prix_location_euros": null
+          "prix_location_euros": 25
         },
         {
           "nom": "Piolets techniques",
-          "prix_location_euros": null
+          "prix_location_euros": 30
         },
         {
           "nom": "Casque",
-          "prix_location_euros": null
+          "prix_location_euros": 10
         },
         {
           "nom": "Baudrier",
-          "prix_location_euros": null
+          "prix_location_euros": 15
         }
       ],
       "images": [
@@ -221,11 +221,11 @@
         },
         {
           "fichier": "trip-cascade-de-glace-2.jpg",
-          "alt": "Gros plan sur des pointes de crampons mordant la glace bleutée"
+          "alt": "Cascade de glace dans le massif des Écrins"
         },
         {
           "fichier": "trip-cascade-de-glace-3.jpg",
-          "alt": "Cascade de glace encaissée dans le massif des Écrins en hiver"
+          "alt": "Gros plan sur la glace bleutée d'une cascade de glace"
         }
       ],
       "avis": [
@@ -278,47 +278,51 @@
       "nom": "Séjour ski de randonnée en Vanoise",
       "activite": "Ski de randonnée",
       "region": "Vanoise",
-      "format": "Séjour (1 à 2 semaines)",
+      "format": "Séjour",
       "niveau": "Intermédiaire",
-      "duree_jours": 7,
-      "prix_euros": 890,
+      "duree_jours": 6,
+      "prix_euros": 1090,
       "nouveaute": false,
-      "description": "Une semaine itinérante à travers les sommets du Parc national de la Vanoise, entre cabanes et nuits en refuge, pour les amateurs de grands espaces et de poudreuse.",
+      "description": "Une semaine itinérante à travers les sommets du Parc national de la Vanoise, nuits en refuge ou gite en vallée, pour les amateurs de grands espaces et de poudreuse.",
       "itineraire": [
         "Jours 1-2 : acclimatation et révision des techniques de sécurité avalanche",
-        "Jours 3-6 : itinérance de refuge en refuge",
-        "Jour 7 : dernière montée et retour en vallée"
+        "Jours 3-5 : itinérance de refuge en refuge",
+        "Jour 6 : dernière montée et retour en vallée"
       ],
       "equipement_propose": [
         {
-          "nom": "Skis de randonnée",
-          "prix_location_euros": null
+          "nom": "Skis de randonnée et bâtons",
+          "prix_location_euros": 100
         },
         {
-          "nom": "Peaux de phoque",
-          "prix_location_euros": null
+          "nom": "Chaussures",
+          "prix_location_euros": 50
+        },
+        {
+          "nom": "Peaux de phoque et couteaux",
+          "prix_location_euros": 50
         },
         {
           "nom": "DVA/pelle/sonde",
-          "prix_location_euros": null
+          "prix_location_euros": 40
         },
         {
           "nom": "Casque",
-          "prix_location_euros": null
+          "prix_location_euros": 20
         }
       ],
       "images": [
         {
           "fichier": "trip-ski-de-randonnee-1.jpg",
-          "alt": "Skieurs de randonnée en montée avec peaux de phoque sur un sommet enneigé de la Vanoise"
+          "alt": "Groupe de randonneurs à ski faisant une pause à un col enneigé"
         },
         {
           "fichier": "trip-ski-de-randonnee-2.jpg",
-          "alt": "Traces de ski de randonnée serpentant dans une pente immaculée"
+          "alt": "Paysage enneigé en Vanoise"
         },
         {
           "fichier": "trip-ski-de-randonnee-3.jpg",
-          "alt": "Groupe de randonneurs à ski faisant une pause devant un refuge d'altitude"
+          "alt": "Skieurs de randonnée en montée avec peaux de phoque sur un sommet enneigé de la Vanoise"
         }
       ],
       "avis": [
@@ -337,76 +341,72 @@
         {
           "date": "2027-03-06",
           "places_restantes": 2,
-          "prix": 890,
+          "prix": 1090,
           "complet": false
         },
         {
           "date": "2027-03-13",
           "places_restantes": 0,
-          "prix": 890,
+          "prix": 1090,
           "complet": true
         },
         {
           "date": "2027-03-20",
           "places_restantes": 3,
-          "prix": 890,
+          "prix": 1090,
           "complet": false
         },
         {
           "date": "2027-03-27",
           "places_restantes": 5,
-          "prix": 920,
+          "prix": 1050,
           "complet": false
         },
         {
           "date": "2027-04-03",
           "places_restantes": 4,
-          "prix": 920,
+          "prix": 1020,
           "complet": false
         }
       ]
     },
     {
-      "id": "escalade-belledonne",
-      "nom": "Grandes voies dans le massif de Belledonne",
+      "id": "escalade-bauges",
+      "nom": "Grandes voies dans le massif des Bauges",
       "activite": "Escalade",
-      "region": "Belledonne",
-      "format": "Aventure",
-      "niveau": "Confirmé",
+      "region": "Bauges",
+      "format": "Stage",
+      "niveau": "Intermédiaire",
       "duree_jours": 2,
       "prix_euros": 340,
       "nouveaute": true,
-      "description": "Deux jours de grandes voies sur le granit du massif de Belledonne, entre engagement modéré et vues plongeantes sur la vallée du Grésivaudan.",
+      "description": "Deux jours de grandes voies sur le calcaire du massif des Bauges, entre engagement modéré et vues plongeantes sur le lac d'Annecy et les montagnes environnantes.",
       "itineraire": [
-        "Jour 1 : voie d'échauffement et révision des manœuvres de cordée en grande voie",
+        "Jour 1 : voie d'échauffement et révision des manœuvres de corde en grande voie",
         "Jour 2 : ascension d'une grande voie de plusieurs longueurs"
       ],
       "equipement_propose": [
         {
           "nom": "Baudrier",
-          "prix_location_euros": null
+          "prix_location_euros": 10
         },
         {
           "nom": "Casque",
-          "prix_location_euros": null
-        },
-        {
-          "nom": "Chaussons d'escalade (location possible)",
-          "prix_location_euros": null
+          "prix_location_euros": 10
         }
       ],
       "images": [
         {
-          "fichier": "trip-escalade-belledonne-1.jpg",
-          "alt": "Grimpeur en grande voie sur le granit du massif de Belledonne"
+          "fichier": "trip-escalade-bauges-1.jpg",
+          "alt": "Grimpeur en grande voie sur le calcaire du massif des Bauges"
         },
         {
-          "fichier": "trip-escalade-belledonne-2.jpg",
-          "alt": "Vue plongeante sur la vallée du Grésivaudan depuis une paroi d'escalade"
+          "fichier": "trip-escalade-bauges-2.jpg",
+          "alt": "Grimpeur en grande voie sur le calcaire du massif des Bauges"
         },
         {
-          "fichier": "trip-escalade-belledonne-3.jpg",
-          "alt": "Cordée en pleine ascension d'une voie de plusieurs longueurs"
+          "fichier": "trip-escalade-bauges-3.jpg",
+          "alt": "Vue plongeante sur les Bauges"
         }
       ],
       "avis": [
@@ -430,7 +430,7 @@
         },
         {
           "date": "2027-06-12",
-          "places_restantes": 4,
+          "places_restantes": 1,
           "prix": 340,
           "complet": false
         },
@@ -448,7 +448,7 @@
         },
         {
           "date": "2027-07-03",
-          "places_restantes": 5,
+          "places_restantes": 4,
           "prix": 360,
           "complet": false
         }
@@ -456,50 +456,50 @@
     },
     {
       "id": "securite-autonomie",
-      "nom": "Stage autonomie en Haute-Maurienne",
+      "nom": "Stage autonomie au pays du Mont Blanc",
       "activite": "Sécurité/Autonomie",
-      "region": "Haute-Maurienne",
-      "format": "Stage (2-3 jours)",
+      "region": "Massif du Mont Blanc",
+      "format": "Stage",
       "niveau": "Intermédiaire",
       "duree_jours": 3,
       "prix_euros": 290,
       "nouveaute": true,
-      "description": "Un stage de 3 jours pour apprendre à évoluer en autonomie en haute montagne : lecture du terrain, gestion des risques, orientation et premiers secours.",
+      "description": "Un stage de 3 jours pour apprendre à évoluer en autonomie en haute montagne : lecture du terrain, gestion des risques, de l'encordement et de la progression, orientation et premiers secours.",
       "itineraire": [
         "Jour 1 : orientation, cartographie et météo montagne",
-        "Jour 2 : gestion du risque avalanche et terrain d'entraînement",
-        "Jour 3 : mise en situation en autonomie encadrée"
+        "Jour 2 : encordement et progression en terrain d'entraînement",
+        "Jour 3 : mise en situation en autonomie encadrée sur une course en montagne"
       ],
       "equipement_propose": [
         {
-          "nom": "DVA/pelle/sonde",
-          "prix_location_euros": null
-        },
-        {
           "nom": "Crampons",
-          "prix_location_euros": null
+          "prix_location_euros": 20
         },
         {
           "nom": "Piolet",
-          "prix_location_euros": null
+          "prix_location_euros": 20
         },
         {
-          "nom": "Trousse de premiers secours",
-          "prix_location_euros": null
+          "nom": "Casque",
+          "prix_location_euros": 10
+        },
+        {
+          "nom": "Baudrier",
+          "prix_location_euros": 10
         }
       ],
       "images": [
         {
           "fichier": "trip-securite-autonomie-1.jpg",
-          "alt": "Groupe de randonneurs étudiant une carte topographique en montagne"
+          "alt": "Grimpeuse apprenant les techniques de progression avec un piolet"
         },
         {
           "fichier": "trip-securite-autonomie-2.jpg",
-          "alt": "Formateur montrant l'utilisation d'un appareil de recherche de victimes d'avalanche (DVA)"
+          "alt": "Grimpeurs au relais sur une paroi rocheuse"
         },
         {
           "fichier": "trip-securite-autonomie-3.jpg",
-          "alt": "Stagiaires en exercice de recherche DVA sur un champ de neige en Haute-Maurienne"
+          "alt": "Préparation d'une tête de mouflage sur une corde en milieu glaciaire"
         }
       ],
       "avis": [

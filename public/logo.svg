@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">La Cordée démo</title>
+  <desc id="logo-desc">A clean mountain-inspired wordmark in deep navy and warm orange.</desc>
+
+  <!-- Minimal mountain mark -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 104 62 35l20 34 13-21 35 56" stroke="#183047" stroke-width="8"/>
+    <path d="M48 104c13-9 18-18 19-29 1-9 5-15 12-20" stroke="#E57945" stroke-width="5"/>
+    <circle cx="79" cy="52" r="4" fill="#E57945" stroke="none"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="151" y="93"
+        font-family="Inter, Avenir, Montserrat, Arial, sans-serif"
+        font-size="62" font-weight="700" letter-spacing="-2.2"
+        fill="#183047">
+    La Cordée
+    <tspan dx="7" font-size="35" font-weight="600" letter-spacing="-0.8" fill="#E57945">démo</tspan>
+  </text>
+</svg>
