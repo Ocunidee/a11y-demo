@@ -1,0 +1,13 @@
+<header class="site-header">
+  <a class="logo" routerLink="/">
+    <img src="logo.svg" alt="La Cordée démo" height="64" />
+  </a>
+  <nav class="main-nav" aria-label="Navigation principale">
+    <!-- TODO (phase 3): mega-menu panels (Activités, Formats, Régions, Équipement, Conseils) -->
+  </nav>
+  <div class="header-actions">
+    <!-- TODO (phase 3): inline search toggle -->
+    <a routerLink="/sejours" [queryParams]="{ favoris: true }">Mes favoris</a>
+    <a routerLink="/compte">Mon compte</a>
+  </div>
+</header>
