@@ -7,15 +7,28 @@
 }
 
 .error-summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: 0;
   color: #b3261e;
 }
 
+.error-summary ul {
+  margin: 0;
+}
+
 .field-error {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   color: #b3261e;
   font-weight: 600;
   margin-top: var(--space-1);
+}
+
+.field-error .icon {
+  flex-shrink: 0;
 }
 
 fieldset {

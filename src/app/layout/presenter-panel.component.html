@@ -1,0 +1,10 @@
+@if (presenter.panelVisible()) {
+  <div class="presenter-panel">
+    <p>Tab : {{ presenter.tabCount() }}</p>
+    <p>Dernière touche : {{ presenter.lastKey() ?? '—' }}</p>
+    <button type="button" (click)="presenter.toggleHighVisibilityFocus()">
+      Focus renforcé : {{ presenter.highVisibilityFocus() ? 'activé' : 'désactivé' }}
+    </button>
+    <button type="button" (click)="presenter.resetDemo()">Réinitialiser la démo (Alt+Maj+R)</button>
+  </div>
+}

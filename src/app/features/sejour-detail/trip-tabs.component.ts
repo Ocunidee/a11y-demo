@@ -1,6 +1,7 @@
 import { Component, ElementRef, computed, input, signal, viewChildren } from '@angular/core';
 
 import type { Trip } from '../../core/trip.model';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 interface TabDefinition {
   id: 'itineraire' | 'equipement' | 'avis';
@@ -27,6 +28,7 @@ const TABS: TabDefinition[] = [
  */
 @Component({
   selector: 'app-trip-tabs',
+  imports: [IconComponent],
   templateUrl: './trip-tabs.component.html',
   styleUrl: './trip-tabs.component.css',
 })

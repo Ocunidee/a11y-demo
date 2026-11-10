@@ -1,5 +1,5 @@
 {
-  "_readme": "Contenu de démo pré-rempli pour La Cordée démo. Relisez et ajustez librement (noms, prix, dates, textes, alt) avant génération, ou demandez à l'agent de les modifier. Chaque photo de séjour a son texte alternatif directement dans son tableau 'images' (champs 'fichier'/'alt'); seules les images hors séjours (ex. hero.jpg, logo) restent décrites dans public/alt-text.json. Les 18 fichiers photo référencés ici doivent être ajoutés dans public/ avec les noms exacts indiqués dans 'fichier'. Terminologie unifiée : 'baudrier' (et non 'harnais') pour le harnais d'escalade/alpinisme, partout dans l'app. Chaque équipement proposé a un champ 'prix_location_euros' volontairement laissé à null : à remplir avant génération (tarif de location en euros, ou 0 si inclus gratuitement).",
+  "_readme": "FIGÉ — instantané historique fourni en entrée de generate-demo.prompt.md pour la génération initiale de La Cordée démo. Ce fichier n'est plus synchronisé avec le contenu de l'application : il n'est plus mis à jour et ne doit plus être édité. La source de vérité unique et vivante des données de séjours est désormais src/app/core/trips-data.json ; c'est elle qu'il faut modifier pour tout changement (noms, prix, dates, textes, alt, position, photo_layout, image_principale, etc.).",
   "trips": [
     {
       "id": "mont-blanc-weekend",
@@ -41,13 +41,16 @@
         },
         {
           "fichier": "trip-mont-blanc-2.jpg",
-          "alt": "Alpiniste évoluant sur l'Aiguille d'Entrêves"
+          "alt": "Alpiniste évoluant sur l'Aiguille d'Entrêves",
+          "position": "center 50%"
         },
         {
           "fichier": "trip-mont-blanc-3.jpg",
-          "alt": "Alpiniste dans le brouillard évoluant sur l'arête finale des Cosmiques"
+          "alt": "Alpiniste dans le brouillard évoluant sur l'arête finale des Cosmiques",
+          "position": "center 36%"
         }
       ],
+      "photo_layout": "row",
       "avis": [
         {
           "auteur": "Claire",
@@ -133,7 +136,8 @@
         },
         {
           "fichier": "trip-via-ferrata-3.jpg",
-          "alt": "Exemple de câblages de la via ferrata"
+          "alt": "Exemple de câblages de la via ferrata",
+          "position": "center 60%"
         }
       ],
       "avis": [
@@ -217,7 +221,8 @@
       "images": [
         {
           "fichier": "trip-cascade-de-glace-1.jpg",
-          "alt": "Grimpeur équipé de crampons et piolets techniques sur une cascade de glace"
+          "alt": "Grimpeur équipé de crampons et piolets techniques sur une cascade de glace",
+          "position": "center 60%"
         },
         {
           "fichier": "trip-cascade-de-glace-2.jpg",
@@ -225,9 +230,11 @@
         },
         {
           "fichier": "trip-cascade-de-glace-3.jpg",
-          "alt": "Gros plan sur la glace bleutée d'une cascade de glace"
+          "alt": "Gros plan sur la glace bleutée d'une cascade de glace",
+          "position": "center 35%"
         }
       ],
+      "image_principale": "trip-cascade-de-glace-2.jpg",
       "avis": [
         {
           "auteur": "Marc",
@@ -398,11 +405,13 @@
       "images": [
         {
           "fichier": "trip-escalade-bauges-1.jpg",
-          "alt": "Grimpeur en grande voie sur le calcaire du massif des Bauges"
+          "alt": "Grimpeur en grande voie sur le calcaire du massif des Bauges",
+          "position": "center 55%"
         },
         {
           "fichier": "trip-escalade-bauges-2.jpg",
-          "alt": "Grimpeur en grande voie sur le calcaire du massif des Bauges"
+          "alt": "Grimpeur en grande voie sur le calcaire du massif des Bauges",
+          "position": "center 40%"
         },
         {
           "fichier": "trip-escalade-bauges-3.jpg",

@@ -56,10 +56,18 @@
     class="tab-panel"
     [hidden]="selectedTabId() !== 'avis'"
   >
-    <ul>
+    <ul class="avis-list">
       @for (avis of trip().avis; track avis.auteur) {
-        <li>
-          <strong>{{ avis.auteur }}</strong> — Note : {{ avis.note }}/5
+        <li class="avis-item">
+          <div class="avis-header">
+            <strong>{{ avis.auteur }}</strong>
+            <span class="avis-note">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <app-icon [name]="star <= avis.note ? 'star' : 'star-outline'" />
+              }
+              <span>{{ avis.note }}/5</span>
+            </span>
+          </div>
           <p>{{ avis.commentaire }}</p>
         </li>
       }

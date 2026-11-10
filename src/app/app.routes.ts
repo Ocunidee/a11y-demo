@@ -11,14 +11,14 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
-        title: 'La Cordée démo',
+        redirectTo: 'sejours',
+        pathMatch: 'full',
       },
       {
         path: 'sejours',
         loadComponent: () =>
           import('./features/sejours/sejours.component').then((m) => m.SejoursComponent),
-        title: 'Séjours – La Cordée démo',
+        title: 'La Cordée démo – Tous les séjours',
       },
       {
         path: 'sejours/:id',

@@ -5,6 +5,7 @@ import { FormField, applyEach, email, form, max, min, required, submit, validate
 import { BookingStateService } from '../../core/booking-state.service';
 import type { PersistedClimber } from '../../core/demo-storage.model';
 import type { TripNiveau } from '../../core/trip.model';
+import { IconComponent } from '../../shared/icon/icon.component';
 import { createEmptyClimber, type ReservationFormModel } from './booking-form.model';
 
 const MAX_CLIMBERS = 3;
@@ -21,7 +22,7 @@ const MAX_CLIMBERS = 3;
  */
 @Component({
   selector: 'app-reservation',
-  imports: [FormField, RouterLink],
+  imports: [FormField, RouterLink, IconComponent],
   templateUrl: './reservation.component.html',
   styleUrl: './reservation.component.css',
 })

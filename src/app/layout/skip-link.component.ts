@@ -2,9 +2,11 @@ import { Component } from '@angular/core';
 
 /**
  * Bypass-blocks link (WCAG 2.4.1), live-coded as "fix 2" in the talk.
- * Phase 1 ships the final, already-fixed version so the rest of the app
- * (and its e2e tests) can rely on it; the broken (absent) state is
- * reintroduced only on the `step-2-broken` git tag during later phases.
+ * Ships here in its final, already-fixed version so the rest of the app
+ * (and its e2e tests) can rely on it while the remaining phases are built;
+ * it will be removed (along with fix 1's native link and fix 3's native
+ * `<dialog>`) when the single combined `broken` git tag is cut, then
+ * reintroduced as part of `step-2-fixed` during the live-fix tagging phase.
  */
 @Component({
   selector: 'app-skip-link',

@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BookingStateService } from '../../core/booking-state.service';
+import { IconComponent } from '../../shared/icon/icon.component';
 
 /**
  * Confirmation page (topic 5): focus lands on the "Réservation confirmée"
@@ -12,7 +13,7 @@ import { BookingStateService } from '../../core/booking-state.service';
  */
 @Component({
   selector: 'app-confirmation',
-  imports: [RouterLink],
+  imports: [RouterLink, IconComponent],
   templateUrl: './confirmation.component.html',
   styleUrl: './confirmation.component.css',
 })

@@ -19,10 +19,11 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the home page heading at the root route', async () => {
+  it('should redirect the root route to /sejours and render the brand heading', async () => {
     const harness = await RouterTestingHarness.create('/');
     await harness.fixture.whenStable();
     const compiled = harness.fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('La Cordée démo');
+    expect(compiled.querySelector('h2')?.textContent).toContain('Tous les séjours');
   });
 });

@@ -1,13 +1,75 @@
 <header class="site-header">
-  <a class="logo" routerLink="/">
-    <img src="logo.svg" alt="La Cordée démo" height="64" />
+  <a class="logo" routerLink="/sejours">
+    <img src="logo.svg" alt="La Cordée démo" height="40" />
   </a>
+
   <nav class="main-nav" aria-label="Navigation principale">
-    <!-- TODO (phase 3): mega-menu panels (Activités, Formats, Régions, Équipement, Conseils) -->
+    <ul class="mega-menu">
+      @for (item of megaMenu; track item.label) {
+        <li class="nav-item">
+          <button type="button" class="nav-trigger">
+            {{ item.label }}
+            <app-icon name="chevron-down" />
+          </button>
+          <div class="mega-panel">
+            <ul>
+              @for (link of item.links; track link.label) {
+                <li>
+                  @if (link.queryParams) {
+                    <a routerLink="/sejours" [queryParams]="link.queryParams">{{ link.label }}</a>
+                  } @else {
+                    <a [routerLink]="['/sejours']" [fragment]="link.fragment">{{ link.label }}</a>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ul>
   </nav>
+
   <div class="header-actions">
-    <!-- TODO (phase 3): inline search toggle -->
-    <a routerLink="/sejours" [queryParams]="{ favoris: true }">Mes favoris</a>
-    <a routerLink="/compte">Mon compte</a>
+    <div class="search-toggle-wrapper">
+      <button
+        #searchToggle
+        type="button"
+        class="icon-button"
+        aria-label="Rechercher"
+        [attr.aria-expanded]="searchOpen()"
+        aria-controls="header-search-panel"
+        (click)="toggleSearch()"
+      >
+        <app-icon name="search" />
+      </button>
+      @if (searchOpen()) {
+        <form id="header-search-panel" class="search-panel" (keydown)="onSearchKeydown($event)">
+          <label for="header-search-input">Rechercher un séjour</label>
+          <input
+            #searchInput
+            id="header-search-input"
+            type="search"
+            name="q"
+            [value]="searchQuery()"
+            (input)="onSearchInput($any($event.target).value)"
+          />
+          <button type="button" class="icon-button" aria-label="Fermer la recherche" (click)="closeSearch()">
+            <app-icon name="close" />
+          </button>
+        </form>
+      }
+    </div>
+    <a
+      routerLink="/sejours"
+      [queryParams]="{ favoris: true }"
+      class="icon-button header-link"
+      aria-label="Mes favoris"
+      title="Mes favoris"
+    >
+      <app-icon name="heart" />
+    </a>
+    <a routerLink="/compte" class="icon-button header-link" aria-label="Mon compte" title="Mon compte">
+      <app-icon name="person" />
+    </a>
   </div>
 </header>

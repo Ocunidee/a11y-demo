@@ -1,0 +1,16 @@
+/*
+ * Sticky-footer layout: the host element (app-site-layout) stretches to at
+ * least the full viewport height, and `main.page` grows to absorb any
+ * leftover space, pushing app-site-footer to the bottom of the viewport on
+ * short pages while still letting it flow naturally below the content on
+ * long pages.
+ */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.page {
+  flex: 1 0 auto;
+}

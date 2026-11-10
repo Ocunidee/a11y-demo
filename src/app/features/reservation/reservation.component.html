@@ -9,7 +9,7 @@
 
     @if (submitted() && errorCount() > 0) {
       <div #errorSummary tabindex="-1" role="alert" class="error-summary">
-        <h2>{{ errorCount() }} erreur(s) à corriger</h2>
+        <h2><app-icon name="warning" />{{ errorCount() }} erreur(s) à corriger</h2>
         <ul>
           @for (message of collectErrorMessages(); track message) {
             <li>{{ message }}</li>
@@ -31,7 +31,7 @@
         />
         @if (reservationForm.nombreGrimpeurs().touched() && reservationForm.nombreGrimpeurs().invalid()) {
           <span id="nombre-grimpeurs-erreur" class="field-error">
-            Erreur : {{ reservationForm.nombreGrimpeurs().errors()[0].message }}
+            <app-icon name="warning" />Erreur : {{ reservationForm.nombreGrimpeurs().errors()[0].message }}
           </span>
         }
       </div>
@@ -51,7 +51,7 @@
             />
             @if (climberField.prenom().touched() && climberField.prenom().invalid()) {
               <span id="prenom-{{ i }}-erreur" class="field-error">
-                Erreur : {{ climberField.prenom().errors()[0].message }}
+                <app-icon name="warning" />Erreur : {{ climberField.prenom().errors()[0].message }}
               </span>
             }
           </div>
@@ -65,7 +65,7 @@
               </label>
             }
             @if (climberField.niveau().touched() && climberField.niveau().invalid()) {
-              <span class="field-error">Erreur : {{ climberField.niveau().errors()[0].message }}</span>
+              <span class="field-error"><app-icon name="warning" />Erreur : {{ climberField.niveau().errors()[0].message }}</span>
             }
           </fieldset>
 
@@ -96,7 +96,7 @@
           />
           @if (reservationForm.contact.nom().touched() && reservationForm.contact.nom().invalid()) {
             <span id="contact-nom-erreur" class="field-error">
-              Erreur : {{ reservationForm.contact.nom().errors()[0].message }}
+              <app-icon name="warning" />Erreur : {{ reservationForm.contact.nom().errors()[0].message }}
             </span>
           }
         </div>
@@ -113,7 +113,7 @@
           />
           @if (reservationForm.contact.email().touched() && reservationForm.contact.email().invalid()) {
             <span id="contact-email-erreur" class="field-error">
-              Erreur : {{ reservationForm.contact.email().errors()[0].message }}
+              <app-icon name="warning" />Erreur : {{ reservationForm.contact.email().errors()[0].message }}
             </span>
           }
         </div>
@@ -135,7 +135,7 @@
           </label>
           @if (reservationForm.contact.consentement().touched() && reservationForm.contact.consentement().invalid()) {
             <span class="field-error">
-              Erreur : {{ reservationForm.contact.consentement().errors()[0].message }}
+              <app-icon name="warning" />Erreur : {{ reservationForm.contact.consentement().errors()[0].message }}
             </span>
           }
         </div>

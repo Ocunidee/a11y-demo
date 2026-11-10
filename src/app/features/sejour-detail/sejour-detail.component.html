@@ -1,11 +1,76 @@
 <h1 tabindex="-1">{{ trip?.nom ?? 'Séjour introuvable' }}</h1>
 
 @if (trip) {
-  <!-- TODO (phase 3): 3-photo static image grid -->
+  <div class="trip-header">
+    <app-activity-badge [activite]="trip.activite" />
+    @if (trip.nouveaute) {
+      <app-nouveau-badge />
+    }
+    <button app-favourite-button [tripId]="trip.id"></button>
+  </div>
+
+  <ul class="trip-photo-grid" [class.layout-row]="trip.photo_layout === 'row'">
+    @for (image of orderedImages(); track image.fichier; let i = $index) {
+      <li class="trip-photo" [class.trip-photo-main]="i === 0">
+        <img
+          [ngSrc]="image.fichier"
+          [alt]="image.alt"
+          fill
+          [style.object-fit]="'cover'"
+          [style.object-position]="image.position ?? 'center'"
+        />
+      </li>
+    }
+  </ul>
+
+  <p class="trip-summary">
+    {{ trip.region }} · {{ trip.duree_jours }} j · {{ trip.prix_euros }} € par personne
+  </p>
+  <p class="trip-niveau">
+    Niveau : {{ trip.niveau }}
+    <app-niveau-rating [niveau]="trip.niveau" />
+  </p>
+  <p>{{ trip.description }}</p>
+
+  <button #reserverButton type="button" class="button button--primary" (click)="openDialog()">
+    Réserver
+  </button>
 
   <app-trip-tabs [trip]="trip" />
 
   <app-trip-faq />
 
-  <!-- TODO (phase 3/fix 3): "Réserver" button opening the departure dialog -->
+  @if (dialogOpen()) {
+    <!-- TODO (live): fix 3 — hand-rolled overlay, no focus trap/initial focus/restore.
+         Stage B deletes this whole block and replaces it with a native
+         <dialog #dlg aria-labelledby="dlg-title" (close)="..."> element. -->
+    <div class="dialog-backdrop" (click)="closeDialog()" (keydown)="onBackdropKeydown($event)">
+      <div class="dialog-panel" (click)="$event.stopPropagation()">
+        <h2 id="dlg-title">Choisir une date de départ</h2>
+        <fieldset>
+          <legend>Dates disponibles pour {{ trip.nom }}</legend>
+          @for (depart of trip.departs; track depart.date) {
+            <label class="depart-option" [class.is-disabled]="depart.complet">
+              <input
+                type="radio"
+                name="depart"
+                [value]="depart.date"
+                [disabled]="depart.complet"
+                (change)="selectedDeparture.set(depart.date)"
+              />
+              <span>
+                {{ depart.date }} —
+                {{ depart.complet ? 'Complet' : depart.places_restantes + ' places restantes' }}
+                — {{ depart.prix }} €
+              </span>
+            </label>
+          }
+        </fieldset>
+        <div class="dialog-actions">
+          <button type="button" class="button button--secondary" (click)="closeDialog()">Annuler</button>
+          <button type="button" class="button button--primary" (click)="confirmDeparture()">Confirmer</button>
+        </div>
+      </div>
+    </div>
+  }
 }

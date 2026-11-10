@@ -1,7 +1,75 @@
-<h1 tabindex="-1">Tous les séjours</h1>
-<ul class="trip-list">
-  @for (trip of trips; track trip.id) {
-    <li class="trip-list-item">{{ trip.nom }}</li>
-  }
-</ul>
-<!-- TODO (phase 3/fix 1): trip cards with photos, stretched link, favourite button (clickable-heading demo surface) -->
+<div class="home-hero">
+  <img ngSrc="hero.jpg" alt="" width="2056" height="657" priority class="home-hero-image" />
+  <div class="home-hero-content">
+    <h1 tabindex="-1">La Cordée démo</h1>
+    <p class="home-tagline">Votre prochaine ascension commence ici.</p>
+  </div>
+</div>
+
+<h2>Tous les séjours</h2>
+
+<form class="filters" aria-label="Filtrer les séjours">
+  <div class="filter-field">
+    <label for="filter-activite">Activité</label>
+    <select id="filter-activite" [value]="activiteFilter()" (change)="setFilter('activite', $any($event.target).value)">
+      <option value="">Toutes</option>
+      @for (activite of activites; track activite) {
+        <option [value]="activite">{{ activite }}</option>
+      }
+    </select>
+  </div>
+  <div class="filter-field">
+    <label for="filter-region">Région</label>
+    <select id="filter-region" [value]="regionFilter()" (change)="setFilter('region', $any($event.target).value)">
+      <option value="">Toutes</option>
+      @for (region of regions; track region) {
+        <option [value]="region">{{ region }}</option>
+      }
+    </select>
+  </div>
+  <div class="filter-field">
+    <label for="filter-format">Format</label>
+    <select id="filter-format" [value]="formatFilter()" (change)="setFilter('format', $any($event.target).value)">
+      <option value="">Tous</option>
+      @for (format of formats; track format) {
+        <option [value]="format">{{ format }}</option>
+      }
+    </select>
+  </div>
+</form>
+
+@if (trips().length === 0) {
+  <p class="empty-state">Aucun séjour pour le moment.</p>
+} @else {
+  <ul class="trip-grid">
+    @for (trip of trips(); track trip.id) {
+      <li class="trip-card">
+        <div class="trip-card-media">
+          <img
+            [ngSrc]="trip.images[0].fichier"
+            [alt]="trip.images[0].alt"
+            fill
+            [style.object-fit]="'cover'"
+          />
+          @if (trip.nouveaute) {
+            <app-nouveau-badge class="trip-card-badge" />
+          }
+        </div>
+        <div class="trip-card-body">
+          <app-activity-badge [activite]="trip.activite" />
+          <!-- TODO (live): fix 1 — Stage B replaces this clickable <h3> with
+               <h3><a routerLink="/sejours/{{ trip.id }}">{{ trip.nom }}</a></h3> -->
+          <h3 class="trip-card-title" (click)="openTrip(trip.id)">{{ trip.nom }}</h3>
+          <p class="trip-card-meta">
+            {{ trip.region }} · {{ trip.duree_jours }} j · à partir de {{ trip.prix_euros }} €
+          </p>
+          <p class="trip-card-niveau">
+            Niveau : {{ trip.niveau }}
+            <app-niveau-rating [niveau]="trip.niveau" />
+          </p>
+        </div>
+        <button app-favourite-button [tripId]="trip.id" class="trip-card-favourite"></button>
+      </li>
+    }
+  </ul>
+}
