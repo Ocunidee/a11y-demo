@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component } from '@angular/core'
 
 interface FaqItem {
-  question: string;
-  reponse: string;
+  question: string
+  reponse: string
 }
 
 const FAQ_ITEMS: FaqItem[] = [
@@ -21,13 +21,12 @@ const FAQ_ITEMS: FaqItem[] = [
     reponse:
       "Annulation gratuite jusqu'à 30 jours avant le départ. Au-delà, des frais peuvent s'appliquer selon les conditions du prestataire.",
   },
-];
+]
 
 /**
- * FAQ accordion on the trip detail page, shipped already fixed (topic 4).
+ * FAQ accordion on the trip detail page, shipped already fixed.
  * Uses native `<details>`/`<summary>`: no JavaScript, keyboard-operable by
- * default (Enter/Space toggles, Tab lands once per item). Fits the
- * "semantic HTML first" message shared with fix 1/2/3.
+ * default (Enter/Space toggles, Tab lands once per item).
  */
 @Component({
   selector: 'app-trip-faq',
@@ -35,5 +34,5 @@ const FAQ_ITEMS: FaqItem[] = [
   styleUrl: './trip-faq.component.css',
 })
 export class TripFaqComponent {
-  protected readonly items = FAQ_ITEMS;
+  protected readonly items = FAQ_ITEMS
 }

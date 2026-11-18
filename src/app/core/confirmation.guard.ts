@@ -1,7 +1,7 @@
-import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { inject } from '@angular/core'
+import { CanActivateFn, Router } from '@angular/router'
 
-import { BookingStateService } from './booking-state.service';
+import { BookingStateService } from './booking-state.service'
 
 /**
  * Guards `/confirmation`: redirects to `/sejours` unless `BookingStateService`
@@ -11,8 +11,8 @@ import { BookingStateService } from './booking-state.service';
  * reload.
  */
 export const confirmationGuard: CanActivateFn = () => {
-  const bookingState = inject(BookingStateService);
-  const router = inject(Router);
+  const bookingState = inject(BookingStateService)
+  const router = inject(Router)
 
-  return bookingState.hasConfirmedBooking() ? true : router.parseUrl('/sejours');
-};
+  return bookingState.hasConfirmedBooking() ? true : router.parseUrl('/sejours')
+}

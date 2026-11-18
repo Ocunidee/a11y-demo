@@ -1,7 +1,7 @@
-import { Service } from '@angular/core';
+import { Service } from '@angular/core'
 
-import tripsDataJson from './trips-data.json';
-import type { Trip, TripsDataFile } from './trip.model';
+import tripsDataJson from './trips-data.json'
+import type { Trip, TripsDataFile } from './trip.model'
 
 /**
  * Read-only access to the mock trip catalogue bundled with the app
@@ -11,25 +11,23 @@ import type { Trip, TripsDataFile } from './trip.model';
  */
 @Service()
 export class TripsDataService {
-  private readonly data = tripsDataJson as TripsDataFile;
+  private readonly data = tripsDataJson as TripsDataFile
 
-  private readonly tripsById = new Map<string, Trip>(
-    this.data.trips.map((trip) => [trip.id, trip]),
-  );
+  private readonly tripsById = new Map<string, Trip>(this.data.trips.map((trip) => [trip.id, trip]))
 
   /** All trips in catalogue order. */
   getAll(): Trip[] {
-    return this.data.trips;
+    return this.data.trips
   }
 
   /** A single trip by id, or `undefined` if it does not exist. */
   getById(id: string): Trip | undefined {
-    return this.tripsById.get(id);
+    return this.tripsById.get(id)
   }
 
   /** Whether a trip id still exists in the catalogue (used by route guards). */
   exists(id: string): boolean {
-    return this.tripsById.has(id);
+    return this.tripsById.has(id)
   }
 
   /**
@@ -38,25 +36,25 @@ export class TripsDataService {
    * persisted selections rather than trusting stored state blindly).
    */
   getDeparture(tripId: string, date: string) {
-    return this.getById(tripId)?.departs.find((depart) => depart.date === date);
+    return this.getById(tripId)?.departs.find((depart) => depart.date === date)
   }
 
   /** Distinct, sorted list of `activite` facet values present in the catalogue. */
   getActivites(): string[] {
-    return this.uniqueSorted(this.data.trips.map((trip) => trip.activite));
+    return this.uniqueSorted(this.data.trips.map((trip) => trip.activite))
   }
 
   /** Distinct, sorted list of `region` facet values present in the catalogue. */
   getRegions(): string[] {
-    return this.uniqueSorted(this.data.trips.map((trip) => trip.region));
+    return this.uniqueSorted(this.data.trips.map((trip) => trip.region))
   }
 
   /** Distinct, sorted list of `format` facet values present in the catalogue. */
   getFormats(): string[] {
-    return this.uniqueSorted(this.data.trips.map((trip) => trip.format));
+    return this.uniqueSorted(this.data.trips.map((trip) => trip.format))
   }
 
   private uniqueSorted(values: string[]): string[] {
-    return [...new Set(values)].sort((a, b) => a.localeCompare(b, 'fr'));
+    return [...new Set(values)].sort((a, b) => a.localeCompare(b, 'fr'))
   }
 }

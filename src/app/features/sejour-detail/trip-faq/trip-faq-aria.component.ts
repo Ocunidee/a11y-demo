@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
-import { AccordionContent, AccordionGroup, AccordionPanel, AccordionTrigger } from '@angular/aria/accordion';
+import { Component } from '@angular/core'
+import {
+  AccordionContent,
+  AccordionGroup,
+  AccordionPanel,
+  AccordionTrigger,
+} from '@angular/aria/accordion'
 
 interface FaqItem {
-  question: string;
-  reponse: string;
+  question: string
+  reponse: string
 }
 
 const FAQ_ITEMS: FaqItem[] = [
@@ -22,7 +27,7 @@ const FAQ_ITEMS: FaqItem[] = [
     reponse:
       "Annulation gratuite jusqu'à 30 jours avant le départ. Au-delà, des frais peuvent s'appliquer selon les conditions du prestataire.",
   },
-];
+]
 
 /**
  * Angular Aria variant of the FAQ accordion (`trip-faq.component.ts`),
@@ -38,5 +43,5 @@ const FAQ_ITEMS: FaqItem[] = [
   styleUrl: './trip-faq.component.css',
 })
 export class TripFaqAriaComponent {
-  protected readonly items = FAQ_ITEMS;
+  protected readonly items = FAQ_ITEMS
 }

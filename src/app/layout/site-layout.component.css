@@ -14,3 +14,28 @@
 main.page {
   flex: 1 0 auto;
 }
+
+/*
+ * Skip link (live fix 2): hidden off-screen until focused (never
+ * `display: none`/`visibility: hidden`, which would remove it from the tab
+ * order), then large, orange-on-deep-blue and high-contrast once focused.
+ * Pre-written ahead of the live fix; inert until a `.skip-link` element
+ * exists in the template.
+ */
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-deep-blue);
+  color: var(--color-snow-white);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--color-orange-accent);
+  outline-offset: 2px;
+}

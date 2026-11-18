@@ -9,15 +9,15 @@ import { ActivityBadgeComponent } from '../../shared/activity-badge/activity-bad
 import { FavouriteButtonComponent } from '../../shared/favourite-button/favourite-button.component'
 import { NiveauRatingComponent } from '../../shared/niveau-rating/niveau-rating.component'
 import { NouveauBadgeComponent } from '../../shared/nouveau-badge/nouveau-badge.component'
-import { TripFaqComponent } from './trip-faq.component'
-import { TripTabsComponent } from './trip-tabs.component'
+import { TripFaqComponent } from './trip-faq/trip-faq.component'
+import { TripTabsComponent } from './trip-tabs/trip-tabs.component'
 
 /**
- * Trip detail page: 3-photo static image grid, tabs/FAQ (topic 4, already
- * fixed) and the "Réserver" button opening the "Choisir une date de départ"
- * dialog (topic 3 demo surface). In the `broken` starting state the dialog
+ * Trip detail page. In the `broken` starting state the dialog
  * is a hand-rolled `div` overlay with no focus trap/initial focus/restore —
- * the starting point for live fix 3.
+ * the starting point for live fix 3. The native `<dialog>`/`::backdrop` CSS
+ * is already pre-written in `sejour-detail.component.css`, inert until a
+ * `<dialog>` element exists in the template.
  */
 @Component({
   selector: 'app-sejour-detail',
@@ -31,7 +31,7 @@ import { TripTabsComponent } from './trip-tabs.component'
     FavouriteButtonComponent,
   ],
   templateUrl: './sejour-detail.component.html',
-  styleUrl: './sejour-detail.component.css'
+  styleUrl: './sejour-detail.component.css',
 })
 export class SejourDetailComponent {
   private readonly route = inject(ActivatedRoute)
@@ -41,19 +41,15 @@ export class SejourDetailComponent {
 
   protected readonly trip = this.tripsData.getById(this.route.snapshot.paramMap.get('id') ?? '')
 
-  /**
-   * Trip images reordered so `image_principale` (when set and matching a
-   * `fichier` in `images`) renders first/largest in the grid; falls back to
-   * `images[0]` otherwise. Keeps the template/CSS unaware of which photo is
-   * "main" — they always treat index 0 as the hero slot.
-   */
   protected readonly orderedImages = computed<TripImage[]>(() => {
     const trip = this.trip
     if (!trip) {
       return []
     }
     const mainFichier = trip.image_principale
-    const mainIndex = mainFichier ? trip.images.findIndex((image) => image.fichier === mainFichier) : -1
+    const mainIndex = mainFichier
+      ? trip.images.findIndex((image) => image.fichier === mainFichier)
+      : -1
     if (mainIndex <= 0) {
       return trip.images
     }
@@ -67,12 +63,9 @@ export class SejourDetailComponent {
   protected readonly selectedDeparture = signal<string | null>(null)
 
   /**
-   * TODO (live): fix 3 — this hand-rolled overlay does not move focus into
-   * the dialog on open, lets Tab escape to the page behind, and loses focus
-   * to `body` on close instead of restoring it to "Réserver" (intentionally
-   * not done here). Stage B replaces the whole `div` overlay with a native
-   * `<dialog #dlg aria-labelledby="dlg-title">` and `showModal()`, which
-   * gives all three behaviours for free.
+   * TODO (live) fix 3 — cette fenêtre modale « faite maison » ne piège pas
+   * le focus, ne le déplace pas à l'ouverture et ne le restaure pas à la
+   * fermeture (WCAG 2.4.3, 2.1.2 — RGAA 12.8, 12.9).
    */
   openDialog(): void {
     this.dialogOpen.set(true)
@@ -88,9 +81,12 @@ export class SejourDetailComponent {
     }
   }
 
+  /**
+   * TODO (live) fix 3 — la signature change une fois `<dialog>` en place
+   */
   confirmDeparture(): void {
     if (!this.trip || !this.selectedDeparture()) {
-      return;
+      return
     }
     this.bookingState.selectTrip(this.trip.id)
     this.bookingState.selectDeparture(this.selectedDeparture()!)

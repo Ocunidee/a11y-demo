@@ -97,3 +97,26 @@
   gap: var(--space-2);
   margin-top: var(--space-4);
 }
+
+/*
+ * Native <dialog> styling for live fix 3, pre-written ahead of time and
+ * inert until a <dialog> element exists in the template (the
+ * .dialog-backdrop/.dialog-panel rules above are left in place as unused
+ * dead CSS once fix 3 lands, rather than being rewritten/removed).
+ */
+dialog {
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--space-5);
+  background: var(--color-snow-white);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgb(11 37 69 / 35%);
+}
+
+dialog::backdrop {
+  background: rgb(11 37 69 / 65%);
+}
+
+dialog fieldset {
+  margin: var(--space-3) 0;
+}

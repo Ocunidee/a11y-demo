@@ -15,11 +15,11 @@ import { IconComponent } from '../icon/icon.component'
   templateUrl: './favourite-button.component.html',
   styleUrl: './favourite-button.component.css',
   host: {
-    'type': 'button',
+    type: 'button',
     '[class.is-active]': 'isFavourite()',
     '[attr.aria-label]': 'label()',
-    '(click)': 'toggle()'
-  }
+    '(click)': 'toggle()',
+  },
 })
 export class FavouriteButtonComponent {
   private readonly favourites = inject(FavouritesService)
@@ -28,7 +28,7 @@ export class FavouriteButtonComponent {
 
   protected readonly isFavourite = computed(() => this.favourites.isFavourite(this.tripId()))
   protected readonly label = computed(() =>
-    this.isFavourite() ? 'Retirer des favoris' : 'Ajouter aux favoris'
+    this.isFavourite() ? 'Retirer des favoris' : 'Ajouter aux favoris',
   )
 
   toggle(): void {

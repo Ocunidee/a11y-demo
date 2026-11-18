@@ -1,30 +1,30 @@
-import type { TripNiveau } from '../../core/trip.model';
+import type { TripNiveau } from '../../core/trip.model'
 
 /** One rentable gear item offered for the trip, with its selection state. */
 export interface ClimberEquipmentModel {
-  nom: string;
-  prixLocationEuros: number;
-  selectionne: boolean;
+  nom: string
+  prixLocationEuros: number
+  selectionne: boolean
 }
 
 /** One climber block of the reservation form (Signal Forms model shape). */
 export interface ClimberFormModel {
-  prenom: string;
-  niveau: TripNiveau | '';
-  equipement: ClimberEquipmentModel[];
+  prenom: string
+  niveau: TripNiveau | ''
+  equipement: ClimberEquipmentModel[]
 }
 
 export interface ContactFormModel {
-  nom: string;
-  email: string;
-  telephone: string;
-  consentement: boolean;
+  nom: string
+  email: string
+  telephone: string
+  consentement: boolean
 }
 
 export interface ReservationFormModel {
-  nombreGrimpeurs: number;
-  climbers: ClimberFormModel[];
-  contact: ContactFormModel;
+  nombreGrimpeurs: number
+  climbers: ClimberFormModel[]
+  contact: ContactFormModel
 }
 
 export function createEmptyClimber(
@@ -38,5 +38,5 @@ export function createEmptyClimber(
       prixLocationEuros: item.prix_location_euros,
       selectionne: false,
     })),
-  };
+  }
 }

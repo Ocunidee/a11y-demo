@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input } from '@angular/core'
 
 export type IconName =
   | 'search'
@@ -11,7 +11,7 @@ export type IconName =
   | 'check-circle'
   | 'star'
   | 'star-outline'
-  | 'envelope';
+  | 'envelope'
 
 /**
  * Hand-authored inline SVG icons (single-colour, `currentColor`, stroke-based,
@@ -30,6 +30,6 @@ export type IconName =
   },
 })
 export class IconComponent {
-  readonly name = input.required<IconName>();
-  readonly decorative = input(true);
+  readonly name = input.required<IconName>()
+  readonly decorative = input(true)
 }

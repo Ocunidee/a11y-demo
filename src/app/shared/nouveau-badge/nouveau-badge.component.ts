@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component } from '@angular/core'
 
 /**
  * Small text+colour "Nouveau" badge (generate-demo.prompt.md section 5):

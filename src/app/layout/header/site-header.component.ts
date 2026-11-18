@@ -1,17 +1,17 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
+import { Router, RouterLink } from '@angular/router'
 
-import { IconComponent } from '../shared/icon/icon.component';
+import { IconComponent } from '../../shared/icon/icon.component'
 
 interface MegaMenuLink {
-  label: string;
-  queryParams?: Record<string, string>;
-  fragment?: string;
+  label: string
+  queryParams?: Record<string, string>
+  fragment?: string
 }
 
 interface MegaMenuItem {
-  label: string;
-  links: MegaMenuLink[];
+  label: string
+  links: MegaMenuLink[]
 }
 
 const ACTIVITES: MegaMenuLink[] = [
@@ -21,14 +21,14 @@ const ACTIVITES: MegaMenuLink[] = [
   { label: 'Ski de randonnée', queryParams: { activite: 'Ski de randonnée' } },
   { label: 'Via Ferrata', queryParams: { activite: 'Via Ferrata' } },
   { label: 'Sécurité/Autonomie', queryParams: { activite: 'Sécurité/Autonomie' } },
-];
+]
 
 const FORMATS: MegaMenuLink[] = [
   { label: 'Aventure', queryParams: { format: 'Aventure' } },
   { label: 'Stage', queryParams: { format: 'Stage' } },
   { label: 'Séjour', queryParams: { format: 'Séjour' } },
   { label: 'Nouveautés', queryParams: { nouveaute: 'true' } },
-];
+]
 
 const REGIONS: MegaMenuLink[] = [
   { label: 'Alpes Valaisannes', queryParams: { region: 'Alpes Valaisannes' } },
@@ -42,7 +42,7 @@ const REGIONS: MegaMenuLink[] = [
   { label: 'Queyras-Ubaye', queryParams: { region: 'Queyras-Ubaye' } },
   { label: 'Vanoise', queryParams: { region: 'Vanoise' } },
   { label: 'Autres', queryParams: { region: 'Autres' } },
-];
+]
 
 const EQUIPEMENT: MegaMenuLink[] = [
   { label: 'Crampons & piolets', fragment: 'crampons-piolets' },
@@ -51,13 +51,13 @@ const EQUIPEMENT: MegaMenuLink[] = [
   { label: 'Vêtements & couches', fragment: 'vetements-couches' },
   { label: 'Sacs à dos', fragment: 'sacs-a-dos' },
   { label: 'Guide des tailles', fragment: 'guide-des-tailles' },
-];
+]
 
 const CONSEILS: MegaMenuLink[] = [
   { label: 'Bien choisir son niveau', fragment: 'bien-choisir-son-niveau' },
   { label: 'Check-list matériel', fragment: 'check-list-materiel' },
   { label: 'Sécurité en montagne', fragment: 'securite-en-montagne' },
-];
+]
 
 const MEGA_MENU: MegaMenuItem[] = [
   { label: 'Activités', links: ACTIVITES },
@@ -65,7 +65,7 @@ const MEGA_MENU: MegaMenuItem[] = [
   { label: 'Régions', links: REGIONS },
   { label: 'Équipement', links: EQUIPEMENT },
   { label: 'Conseils', links: CONSEILS },
-];
+]
 
 /**
  * Heavy header with logo, main navigation mega-menu, inline search toggle
@@ -81,37 +81,40 @@ const MEGA_MENU: MegaMenuItem[] = [
   styleUrl: './site-header.component.css',
 })
 export class SiteHeaderComponent {
-  private readonly router = inject(Router);
+  private readonly router = inject(Router)
 
-  protected readonly megaMenu = MEGA_MENU;
+  protected readonly megaMenu = MEGA_MENU
 
-  protected readonly searchOpen = signal(false);
-  protected readonly searchQuery = signal('');
+  protected readonly searchOpen = signal(false)
+  protected readonly searchQuery = signal('')
 
-  private readonly searchToggle = viewChild<ElementRef<HTMLButtonElement>>('searchToggle');
-  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private readonly searchToggle = viewChild<ElementRef<HTMLButtonElement>>('searchToggle')
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput')
 
   toggleSearch(): void {
-    this.searchOpen.update((open) => !open);
+    this.searchOpen.update((open) => !open)
     if (this.searchOpen()) {
-      queueMicrotask(() => this.searchInput()?.nativeElement.focus());
+      queueMicrotask(() => this.searchInput()?.nativeElement.focus())
     }
   }
 
   onSearchInput(value: string): void {
-    this.searchQuery.set(value);
-    this.router.navigate(['/sejours'], { queryParams: { q: value || null }, queryParamsHandling: 'merge' });
+    this.searchQuery.set(value)
+    this.router.navigate(['/sejours'], {
+      queryParams: { q: value || null },
+      queryParamsHandling: 'merge',
+    })
   }
 
   closeSearch(): void {
-    this.searchOpen.set(false);
-    this.searchToggle()?.nativeElement.focus();
+    this.searchOpen.set(false)
+    this.searchToggle()?.nativeElement.focus()
   }
 
   onSearchKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
-      event.preventDefault();
-      this.closeSearch();
+      event.preventDefault()
+      this.closeSearch()
     }
   }
 }

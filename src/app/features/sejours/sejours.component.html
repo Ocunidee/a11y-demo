@@ -1,5 +1,5 @@
 <div class="home-hero">
-  <img ngSrc="hero.jpg" alt="" width="2056" height="657" priority class="home-hero-image" />
+  <img ngSrc="hero.jpg" alt="" width="2056" height="602" priority class="home-hero-image" />
   <div class="home-hero-content">
     <h1 tabindex="-1">La Cordée démo</h1>
     <p class="home-tagline">Votre prochaine ascension commence ici.</p>
@@ -57,8 +57,8 @@
         </div>
         <div class="trip-card-body">
           <app-activity-badge [activite]="trip.activite" />
-          <!-- TODO (live): fix 1 — Stage B replaces this clickable <h3> with
-               <h3><a routerLink="/sejours/{{ trip.id }}">{{ trip.nom }}</a></h3> -->
+          <!-- TODO (live) fix 1 : cliquable mais non opérable au clavier /
+            non exposé comme un lien (WCAG 2.1.1, 4.1.2 — RGAA 7.1, 7.2 -->
           <h3 class="trip-card-title" (click)="openTrip(trip.id)">{{ trip.nom }}</h3>
           <p class="trip-card-meta">
             {{ trip.region }} · {{ trip.duree_jours }} j · à partir de {{ trip.prix_euros }} €

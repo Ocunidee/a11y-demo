@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core'
 
-import { PresenterService } from '../core/presenter.service';
+import { PresenterService } from '../../core/presenter.service'
 
 /**
  * Presenter aids panel: tab-press counter, key-press visualiser, and a
@@ -18,5 +18,5 @@ import { PresenterService } from '../core/presenter.service';
   },
 })
 export class PresenterPanelComponent {
-  protected readonly presenter = inject(PresenterService);
+  protected readonly presenter = inject(PresenterService)
 }

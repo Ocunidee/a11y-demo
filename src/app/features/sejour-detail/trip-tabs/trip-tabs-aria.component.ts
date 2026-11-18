@@ -1,16 +1,14 @@
-import { Component, input, signal } from '@angular/core';
-import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
+import { Component, input, signal } from '@angular/core'
+import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs'
 
-import type { Trip } from '../../core/trip.model';
+import type { Trip } from '../../../core/trip.model'
 
 /**
  * Angular Aria variant of the trip detail tabs (`trip-tabs.component.ts`),
- * disabled by default per the prompt ("provide the code with Angular Aria
- * where applicable so that Angular developers can easily enable it if
- * needed"). The `ngTabs`/`ngTabList`/`ngTab`/`ngTabPanel` directives handle
+ * disabled by default. The `ngTabs`/`ngTabList`/`ngTab`/`ngTabPanel` directives handle
  * roving tabindex, arrow/Home/End key handling and the `aria-selected`/
  * `aria-controls`/`aria-labelledby` wiring that `trip-tabs.component.ts`
- * implements by hand above.
+ * implements by hand.
  *
  * Not routed anywhere: swap `TripTabsComponent` for this component in
  * `sejour-detail.component.ts` to enable it.
@@ -22,7 +20,7 @@ import type { Trip } from '../../core/trip.model';
   styleUrl: './trip-tabs.component.css',
 })
 export class TripTabsAriaComponent {
-  readonly trip = input.required<Trip>();
+  readonly trip = input.required<Trip>()
 
-  protected readonly selectedTab = signal<'itineraire' | 'equipement' | 'avis'>('itineraire');
+  protected readonly selectedTab = signal<'itineraire' | 'equipement' | 'avis'>('itineraire')
 }

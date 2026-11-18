@@ -1,8 +1,8 @@
-import { Routes } from '@angular/router';
+import { Routes } from '@angular/router'
 
-import { confirmationGuard } from './core/confirmation.guard';
-import { reservationGuard } from './core/reservation.guard';
-import { SiteLayoutComponent } from './layout/site-layout.component';
+import { confirmationGuard } from './core/confirmation.guard'
+import { reservationGuard } from './core/reservation.guard'
+import { SiteLayoutComponent } from './layout/site-layout.component'
 
 export const routes: Routes = [
   {
@@ -31,7 +31,9 @@ export const routes: Routes = [
       {
         path: 'reservation',
         loadComponent: () =>
-          import('./features/reservation/reservation.component').then((m) => m.ReservationComponent),
+          import('./features/reservation/reservation.component').then(
+            (m) => m.ReservationComponent,
+          ),
         canActivate: [reservationGuard],
         title: 'Réservation – La Cordée démo',
       },
@@ -40,12 +42,6 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/compte/compte.component').then((m) => m.CompteComponent),
         title: 'Mon compte – La Cordée démo',
-      },
-      {
-        path: 'antiseche',
-        loadComponent: () =>
-          import('./features/antiseche/antiseche.component').then((m) => m.AntisecheComponent),
-        title: 'Antisèche – La Cordée démo',
       },
       {
         path: 'confirmation',
@@ -64,4 +60,4 @@ export const routes: Routes = [
       },
     ],
   },
-];
+]

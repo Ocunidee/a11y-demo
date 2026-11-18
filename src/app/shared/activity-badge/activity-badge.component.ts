@@ -1,5 +1,5 @@
-import { Component, computed, input } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { Component, computed, input } from '@angular/core'
+import { NgOptimizedImage } from '@angular/common'
 
 const ACTIVITY_ICONS: Record<string, string> = {
   Alpinisme: 'alpinisme_icon.svg',
@@ -8,7 +8,7 @@ const ACTIVITY_ICONS: Record<string, string> = {
   'Ski de randonnée': 'ski-de-randonnee_icon.svg',
   'Via Ferrata': 'via-ferrata_icon.svg',
   'Sécurité/Autonomie': 'sécurité_icon.svg',
-};
+}
 
 /**
  * Icon + text badge for a trip's `activite` facet (generate-demo.prompt.md
@@ -22,7 +22,7 @@ const ACTIVITY_ICONS: Record<string, string> = {
   styleUrl: './activity-badge.component.css',
 })
 export class ActivityBadgeComponent {
-  readonly activite = input.required<string>();
+  readonly activite = input.required<string>()
 
-  protected readonly iconFile = computed(() => ACTIVITY_ICONS[this.activite()]);
+  protected readonly iconFile = computed(() => ACTIVITY_ICONS[this.activite()])
 }
