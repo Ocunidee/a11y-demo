@@ -59,7 +59,7 @@
           <app-activity-badge [activite]="trip.activite" />
           <!-- TODO (live) fix 1 : cliquable mais non opérable au clavier /
             non exposé comme un lien (WCAG 2.1.1, 4.1.2 — RGAA 7.1, 7.3). -->
-          <h3 class="trip-card-title" (click)="openTrip(trip.id)">{{ trip.nom }}</h3>
+          <h3 class="trip-card-title" tabindex="0" (click)="openTrip(trip.id)">{{ trip.nom }}</h3>
           <p class="trip-card-meta">
             {{ trip.region }} · {{ trip.duree_jours }} j · à partir de {{ trip.prix_euros }} €
           </p>

@@ -124,6 +124,12 @@
   cursor: pointer;
 }
 
+.trip-card-title:focus-visible {
+  outline: 3px solid var(--color-orange-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* Stretched-link CSS, pre-written from the start: the title
    link's ::after covers the whole card so the whole card is clickable.
    Only takes effect once fix 1 replaces the <h3 (click)> with a real
