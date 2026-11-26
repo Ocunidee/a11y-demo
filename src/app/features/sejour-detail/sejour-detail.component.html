@@ -32,7 +32,7 @@
   </p>
   <p>{{ trip.description }}</p>
 
-  <button #reserverButton type="button" class="button button--primary" (click)="openDialog()">
+  <button #reserverButton type="button" class="button button--primary" (click)="dlg.showModal()">
     Réserver
   </button>
 
@@ -40,36 +40,32 @@
 
   <app-trip-faq />
 
-  @if (dialogOpen()) {
-    <!-- TODO (live) fix 3 : fenêtre modale « faite maison », pas de piège à
-      focus ni de focus initial/restauré (WCAG 2.4.3, 2.1.2 — RGAA 12.8,12.9). -->
-    <div class="dialog-backdrop" (click)="closeDialog()" (keydown)="onBackdropKeydown($event)">
-      <div class="dialog-panel" (click)="$event.stopPropagation()">
-        <h2 id="dlg-title">Choisir une date de départ</h2>
-        <fieldset>
-          <legend>Dates disponibles pour {{ trip.nom }}</legend>
-          @for (depart of trip.departs; track depart.date) {
-            <label class="depart-option" [class.is-disabled]="depart.complet">
-              <input
-                type="radio"
-                name="depart"
-                [value]="depart.date"
-                [disabled]="depart.complet"
-                (change)="selectedDeparture.set(depart.date)"
-              />
-              <span>
-                {{ depart.date }} —
-                {{ depart.complet ? 'Complet' : depart.places_restantes + ' places restantes' }}
-                — {{ depart.prix }} €
-              </span>
-            </label>
-          }
-        </fieldset>
-        <div class="dialog-actions">
-          <button type="button" class="button button--secondary" (click)="closeDialog()">Annuler</button>
-          <button type="button" class="button button--primary" (click)="confirmDeparture()">Confirmer</button>
-        </div>
-      </div>
+  <!-- TODO (live) fix 3 : fenêtre modale « faite maison », pas de piège à
+    focus ni de focus initial/restauré (WCAG 2.4.3, 2.1.2 — RGAA 12.8,12.9). -->
+  <dialog #dlg aria-labelledby="dlg-title">
+    <h2 id="dlg-title">Choisir une date de départ</h2>
+    <fieldset>
+      <legend>Dates disponibles pour {{ trip.nom }}</legend>
+      @for (depart of trip.departs; track depart.date) {
+        <label class="depart-option" [class.is-disabled]="depart.complet">
+          <input
+            type="radio"
+            name="depart"
+            [value]="depart.date"
+            [disabled]="depart.complet"
+            (change)="selectedDeparture.set(depart.date)"
+          />
+          <span>
+            {{ depart.date }} —
+            {{ depart.complet ? 'Complet' : depart.places_restantes + ' places restantes' }}
+            — {{ depart.prix }} €
+          </span>
+        </label>
+      }
+    </fieldset>
+    <div class="dialog-actions">
+      <button type="button" class="button button--secondary" (click)="dlg.close()">Annuler</button>
+      <button type="button" class="button button--primary" (click)="confirmDeparture(dlg)">Confirmer</button>
     </div>
-  }
+  </dialog>
 }

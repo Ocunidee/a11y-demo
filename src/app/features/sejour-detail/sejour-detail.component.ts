@@ -84,13 +84,13 @@ export class SejourDetailComponent {
   /**
    * TODO (live) fix 3 — la signature change une fois `<dialog>` en place
    */
-  confirmDeparture(): void {
+  confirmDeparture(dlg: HTMLDialogElement): void {
     if (!this.trip || !this.selectedDeparture()) {
       return
     }
     this.bookingState.selectTrip(this.trip.id)
     this.bookingState.selectDeparture(this.selectedDeparture()!)
-    this.dialogOpen.set(false)
+    dlg.close()
     this.router.navigateByUrl('/reservation')
   }
 }
