@@ -149,6 +149,17 @@
   text-decoration: underline;
 }
 
+/* The link's ::after covers the whole card, so the focus ring goes on the card
+   itself rather than on the title text alone (WCAG 2.4.7). */
+.trip-card:has(.trip-card-title a:focus-visible) {
+  outline: 3px solid var(--color-orange-accent);
+  outline-offset: 3px;
+}
+
+.trip-card-title a:focus-visible {
+  outline: none;
+}
+
 .trip-card-meta,
 .trip-card-niveau {
   margin: 0;
