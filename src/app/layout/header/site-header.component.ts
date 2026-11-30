@@ -70,18 +70,26 @@ const MEGA_MENU: MegaMenuItem[] = [
 /**
  * Heavy header with logo, main navigation mega-menu, inline search toggle
  * and the "Mon compte"/"Mes favoris" links (generate-demo.prompt.md
- * section 5). The mega-menu reveal is CSS-only (`:hover`/`:focus-within` in
- * site-header.component.css); well above 25 Tab stops before page content
- * on every route, which is the starting point for live fix 2 (skip link).
+ * section 5). The mega-menu follows the disclosure navigation pattern: each
+ * trigger toggles its panel (`aria-expanded`/`aria-controls`), hovering also
+ * opens it (hoverable and dismissable, WCAG 1.4.13), Escape closes it and
+ * returns focus to the trigger. Well above 25 Tab stops before page
+ * content on every route, which is the starting point for live fix 2 (skip
+ * link).
  */
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink, IconComponent],
   templateUrl: './site-header.component.html',
   styleUrl: './site-header.component.css',
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'onEscape()',
+  },
 })
 export class SiteHeaderComponent {
   private readonly router = inject(Router)
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef)
 
   protected readonly megaMenu = MEGA_MENU
 
@@ -90,6 +98,63 @@ export class SiteHeaderComponent {
 
   private readonly searchToggle = viewChild<ElementRef<HTMLButtonElement>>('searchToggle')
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput')
+
+  protected readonly openItem = signal<string | null>(null)
+  private openedByHover = false
+
+  toggleMenu(label: string): void {
+    // A click on a menu opened by hover pins it open instead of closing it
+    if (this.openItem() === label && this.openedByHover) {
+      this.openedByHover = false
+      return
+    }
+    this.openedByHover = false
+    this.openItem.update((current) => (current === label ? null : label))
+  }
+
+  closeMenu(): void {
+    this.openedByHover = false
+    this.openItem.set(null)
+  }
+
+  onMenuEnter(label: string): void {
+    if (this.openItem() !== label) {
+      this.openItem.set(label)
+      this.openedByHover = true
+    }
+  }
+
+  onMenuLeave(event: MouseEvent): void {
+    const item = event.currentTarget as HTMLElement
+    if (this.openedByHover && !item.contains(document.activeElement)) {
+      this.closeMenu()
+    }
+  }
+
+  onEscape(): void {
+    const item = this.host.nativeElement.querySelector<HTMLElement>('.nav-item.open')
+    if (!item) {
+      return
+    }
+    this.closeMenu()
+    if (item.contains(document.activeElement)) {
+      item.querySelector<HTMLElement>('.nav-trigger')?.focus()
+    }
+  }
+
+  onMenuFocusOut(event: FocusEvent): void {
+    const item = event.currentTarget as HTMLElement
+    const next = event.relatedTarget as Node | null
+    if (next && !item.contains(next)) {
+      this.closeMenu()
+    }
+  }
+
+  onDocumentClick(event: MouseEvent): void {
+    if (!(event.target as Element).closest('.mega-menu')) {
+      this.closeMenu()
+    }
+  }
 
   toggleSearch(): void {
     this.searchOpen.update((open) => !open)

@@ -24,9 +24,8 @@
   flex: 1;
 }
 
-/* Mega-menu: CSS-only reveal via :hover/:focus-within, no JS, no Escape
-   needed (Tab/Shift+Tab naturally opens/closes it by moving focus in and
-   out). See generate-demo.prompt.md section 5. */
+/* Mega-menu: disclosure pattern, panel shown when the trigger has
+   aria-expanded="true". */
 .mega-menu {
   display: flex;
   gap: var(--space-1);
@@ -63,8 +62,7 @@
   transition: transform 0.15s ease;
 }
 
-.nav-item:hover .nav-trigger .icon,
-.nav-item:focus-within .nav-trigger .icon {
+.nav-trigger[aria-expanded='true'] .icon {
   transform: rotate(180deg);
 }
 
@@ -87,8 +85,7 @@
     transform 0.15s ease;
 }
 
-.nav-item:hover .mega-panel,
-.nav-item:focus-within .mega-panel {
+.nav-item.open .mega-panel {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;

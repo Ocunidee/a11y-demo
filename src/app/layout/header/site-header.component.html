@@ -5,20 +5,42 @@
 
   <nav class="main-nav" aria-label="Navigation principale">
     <ul class="mega-menu">
-      @for (item of megaMenu; track item.label) {
-        <li class="nav-item">
-          <button type="button" class="nav-trigger">
+      @for (item of megaMenu; track item.label; let i = $index) {
+        <li
+          class="nav-item"
+          [class.open]="openItem() === item.label"
+          (mouseenter)="onMenuEnter(item.label)"
+          (mouseleave)="onMenuLeave($event)"
+          (focusout)="onMenuFocusOut($event)"
+        >
+          <button
+            type="button"
+            class="nav-trigger"
+            [attr.aria-expanded]="openItem() === item.label"
+            [attr.aria-controls]="'mega-panel-' + i"
+            (click)="toggleMenu(item.label)"
+          >
             {{ item.label }}
             <app-icon name="chevron-down" />
           </button>
-          <div class="mega-panel">
+          <div class="mega-panel" [id]="'mega-panel-' + i">
             <ul>
               @for (link of item.links; track link.label) {
                 <li>
                   @if (link.queryParams) {
-                    <a routerLink="/sejours" [queryParams]="link.queryParams">{{ link.label }}</a>
+                    <a
+                      routerLink="/sejours"
+                      [queryParams]="link.queryParams"
+                      (click)="closeMenu()"
+                      >{{ link.label }}</a
+                    >
                   } @else {
-                    <a [routerLink]="['/sejours']" [fragment]="link.fragment">{{ link.label }}</a>
+                    <a
+                      [routerLink]="['/sejours']"
+                      [fragment]="link.fragment"
+                      (click)="closeMenu()"
+                      >{{ link.label }}</a
+                    >
                   }
                 </li>
               }
@@ -53,7 +75,12 @@
             [value]="searchQuery()"
             (input)="onSearchInput($any($event.target).value)"
           />
-          <button type="button" class="icon-button" aria-label="Fermer la recherche" (click)="closeSearch()">
+          <button
+            type="button"
+            class="icon-button"
+            aria-label="Fermer la recherche"
+            (click)="closeSearch()"
+          >
             <app-icon name="close" />
           </button>
         </form>
@@ -68,7 +95,12 @@
     >
       <app-icon name="heart" />
     </a>
-    <a routerLink="/compte" class="icon-button header-link" aria-label="Mon compte" title="Mon compte">
+    <a
+      routerLink="/compte"
+      class="icon-button header-link"
+      aria-label="Mon compte"
+      title="Mon compte"
+    >
       <app-icon name="person" />
     </a>
   </div>
